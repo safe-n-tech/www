@@ -16,7 +16,7 @@
   <div class="max-w-4xl mx-auto w-full flex flex-col gap-12">
     
     {{ range $category := .Params.categories }}
-    <div class="bg-white rounded-2xl shadow-sm border border-perso overflow-hidden">
+    <div id="{{ $category.title | anchorize }}" style="scroll-margin-top: 2rem" class="bg-white rounded-2xl shadow-sm border border-perso overflow-hidden">
       <div class="p-6 md:p-8 flex flex-col gap-6 bg-light_gray/10">
         <h2 class="text-2xl font-bold text-secondary">{{ $category.title }}</h2>
         
