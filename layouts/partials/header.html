@@ -172,6 +172,22 @@
         }).catch(function() {});
     }
 
+    // L'extrait Pagefind est du HTML contenant des <mark> de surlignage.
+    // On le parse dans un document inerte (aucun script ni chargement) et on ne
+    // recopie que le texte et les balises <mark>, tout le reste devient du texte.
+    function appendExcerpt(container, html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        doc.body.childNodes.forEach(function(node) {
+            if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'MARK') {
+                var mark = document.createElement('mark');
+                mark.textContent = node.textContent;
+                container.appendChild(mark);
+            } else {
+                container.appendChild(document.createTextNode(node.textContent));
+            }
+        });
+    }
+
     var searchInput   = document.getElementById('navbar-search-input');
     var searchResults = document.getElementById('navbar-search-results');
     var searchDebounce;
@@ -195,15 +211,33 @@
                     return;
                 }
                 Promise.all(res.results.slice(0, 8).map(function(r) { return r.data(); })).then(function(items) {
-                    searchResults.innerHTML = items.map(function(item) {
+                    // Construction via le DOM (et non innerHTML) : titre, URL et extrait
+                    // proviennent du contenu indexé et ne doivent jamais être interprétés comme du HTML.
+                    var fragment = document.createDocumentFragment();
+                    items.forEach(function(item) {
+                        // Uniquement des chemins internes ("/..." mais pas "//domaine").
+                        var url = (typeof item.url === 'string' && /^\/(?!\/)/.test(item.url)) ? item.url : '/';
                         var title = item.meta && item.meta.title
                             ? item.meta.title.replace(/ - Safe N Tech$/, '')
-                            : item.url;
-                        return '<a href="' + item.url + '" class="flex flex-col px-4 py-3 hover:bg-light_gray rounded-lg gap-0.5">'
-                            + '<span class="font-medium text-sm text-secondary">' + title + '</span>'
-                            + '<span class="text-xs text-secondary opacity-60 line-clamp-2">' + item.excerpt + '</span>'
-                            + '</a>';
-                    }).join('');
+                            : url;
+
+                        var link = document.createElement('a');
+                        link.href = url;
+                        link.className = 'flex flex-col px-4 py-3 hover:bg-light_gray rounded-lg gap-0.5';
+
+                        var titleEl = document.createElement('span');
+                        titleEl.className = 'font-medium text-sm text-secondary';
+                        titleEl.textContent = title;
+
+                        var excerptEl = document.createElement('span');
+                        excerptEl.className = 'text-xs text-secondary opacity-60 line-clamp-2';
+                        appendExcerpt(excerptEl, item.excerpt || '');
+
+                        link.appendChild(titleEl);
+                        link.appendChild(excerptEl);
+                        fragment.appendChild(link);
+                    });
+                    searchResults.replaceChildren(fragment);
                     searchResults.classList.remove('hidden');
                 });
             });

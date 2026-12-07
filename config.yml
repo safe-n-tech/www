@@ -113,11 +113,8 @@ sitemap:
   filename: sitemap.xml
   priority: -1
 
-backend:
-  name: git-gateway
-  branch: main
-
-publish_mode: editorial_workflow
+# La configuration du CMS (backend, publish_mode…) se trouve dans static/admin/config.yml :
+# Hugo ignore ces clés ici.
 
 deployment:
   ## CACHE

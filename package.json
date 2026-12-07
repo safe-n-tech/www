@@ -10,12 +10,10 @@
         "build": "npm run tailwind:build && npm run hugo:build && npx pagefind --site public"
     },
     "devDependencies": {
-        "@fullhuman/postcss-purgecss": "^4.x",
         "autoprefixer": "^10.4.21",
         "concurrently": "^9.1.2",
         "pagefind": "1.6.0",
         "postcss": "^8.5.3",
-        "postcss-cli": "^10.x",
         "tailwindcss": "^3.4.17"
     }
 }

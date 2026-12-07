@@ -35,9 +35,13 @@
 {{ range $allTools }}
   {{ $uuid := .Params.uuid }}
   {{ $tags := index $toolThemMap $uuid | default (slice) }}
+  {{/* Alpine (:href) n'assainit pas les URL : on n'accepte que http(s), sinon lien vide
+       (bloque javascript:, data:, etc. même si le contrôle du CMS est contourné). */}}
+  {{ $link := .Params.link | default .Params.url | default "" | string }}
+  {{ if not (findRE `(?i)^https?://` $link) }}{{ $link = "" }}{{ end }}
   {{ $items = $items | append (dict
       "name"        .Params.name
-      "link"        (.Params.link | default .Params.url | default "")
+      "link"        $link
       "description" (.Params.description | default "")
       "tags"        $tags
   ) }}
