@@ -1,28 +1,28 @@
 {{ define "main" }}
 
 <section
-  class="relative flex flex-col align-center px-4 text-white" style="background: linear-gradient(to bottom right, #153E60, #0449B8)">
-  <div class="max-w-md md:ml-12 mt-20">
+  class="relative flex flex-col text-white hero-gradient">
+  <div class="hero-crumbs container">
     {{ partial "breadcrumb" (dict "page" . ) }}
   </div>
-  <div class="md:items-center mb-20 container py-6 text-white flex flex-col gap-16 md:flex-row">
-    <div class="flex flex-col gap-6 md:w-1/3">
-      <h1 class="text-h1 mt-10">{{ .Title }}</h1>
-      <p>{{ .Params.Subtitle }}</p>
-      <p>{{ .Description }}</p>
+  <div class="md:items-center mb-16 md:mb-20 container pt-10 text-white flex flex-col gap-10 md:gap-16 md:flex-row">
+    <div class="flex flex-col gap-5 md:w-2/5">
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-[1.1]">{{ .Title }}</h1>
+      <p class="text-xl font-medium italic text-white/90">{{ .Params.Subtitle }}</p>
+      <p class="text-lg leading-relaxed text-white/85">{{ .Description }}</p>
       <div class="flex flex-col">
         <div class="justify-between flex w-full">
-          <p id="progress-percentage" class="text-center mt-2"></p>
-          <p id="progress-counter" class="text-center mt-2"></p>
+          <p id="progress-percentage" class="text-center mt-2 font-bold"></p>
+          <p id="progress-counter" class="text-center mt-2 text-white/80"></p>
         </div>
-        <div class="progress-container mt-5">
+        <div class="progress-container mt-3">
           <div class="progress-bar" id="progress-bar"></div>
         </div>
       </div>
     </div>
-    <div class="md:w-2/3">
+    <div class="md:w-3/5">
       {{ if (.Params.VideoUrl) }}
-      <iframe title="interview sur la cybersécurité" style="aspect-ratio: 570/363;" width="100%"
+      <iframe title="interview sur la cybersécurité" style="aspect-ratio: 570/363;" width="100%" class="rounded-2xl shadow-card-hover"
         src="{{ .Params.VideoUrl }}" frameborder="0"
         allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       {{ else }}
@@ -34,7 +34,7 @@
   </div>
 </section>
 
-<section class="container text-dark_gray mt-20 mb-20">
+<section class="container text-dark_gray mt-12 md:mt-16 mb-20">
 
   {{/* Get all good-practices belonging to this thematique, sorted by level: essentiel > basique > avance */}}
   {{ $allGPs := (where .Site.Pages "Section" "good-practices") }}
@@ -48,7 +48,7 @@
   {{ if (gt (len $sortedGPs) 0) }}
   <nav class="grid-good-practice mt-5 grid-cols-1">
     {{ range $sortedGPs }}
-    <div class="flex flex-col md:flex-row gap-8 mb-8 md:mb-4 md:gap-16 rounded-md bg-white p-5 pl-8">
+    <div class="gp-card card md:flex-row gap-5 md:gap-8 mb-4 p-5 md:p-7">
       <div class="flex flex-row items-center justify-between md:items-start">
         <input type="checkbox" class="progress-checkbox" data-thematique="{{ $.Params.uuid }}"
           data-id="{{ .Params.uuid }}">
@@ -56,37 +56,37 @@
         {{/* Mobile-only level badge next to checkbox */}}
         {{ $niveau := .Params.niveau }}
         {{ if eq $niveau "avance" }}
-        <small class="py-2 px-6 h-fit md:hidden block rounded-full bg-red text-white">Avancé</small>
+        <small class="badge-level badge-avance inline-flex md:hidden">Avancé</small>
         {{ else if eq $niveau "essentiel" }}
-        <small class="py-2 px-6 h-fit md:hidden block rounded-full bg-primary text-white">Essentiel</small>
+        <small class="badge-level badge-essentiel inline-flex md:hidden">Essentiel</small>
         {{ else if eq $niveau "basique" }}
-        <small class="py-2 px-6 h-fit md:hidden block rounded-full bg-green text-white">Basique</small>
+        <small class="badge-level badge-basique inline-flex md:hidden">Basique</small>
         {{ end }}
       </div>
 
       <div class="w-full">
         {{/* Title + desktop level badge */}}
-        <div class="flex mb-6 justify-between gap-16">
-          <p class="text-dark_gray font-bold">{{ .Title }}</p>
+        <div class="flex mb-4 justify-between items-start gap-6 md:gap-10">
+          <p class="text-secondary text-lg font-medium leading-relaxed">{{ .Title }}</p>
           {{ if eq $niveau "avance" }}
-          <small class="py-2 px-6 h-fit md:block hidden rounded-full bg-red text-white">Avancé</small>
+          <small class="badge-level badge-avance hidden md:inline-flex">Avancé</small>
           {{ else if eq $niveau "essentiel" }}
-          <small class="py-2 px-6 h-fit md:block hidden rounded-full bg-primary text-white">Essentiel</small>
+          <small class="badge-level badge-essentiel hidden md:inline-flex">Essentiel</small>
           {{ else if eq $niveau "basique" }}
-          <small class="py-2 px-6 h-fit md:block hidden rounded-full bg-green text-white">Basique</small>
+          <small class="badge-level badge-basique hidden md:inline-flex">Basique</small>
           {{ end }}
         </div>
 
         {{/* Risks dropdown */}}
         {{ if .Params.risks }}
-        <div class="my-2 mt-4">
-          <button class="w-full flex flex-row justify-between drop-down__item h-fit">
-            <p class="text-dark_gray text-left w-2/3">Risques encourus</p>
+        <div class="mt-2">
+          <button class="gp-toggle w-full flex flex-row justify-between items-center drop-down__item h-fit py-2.5 border-t border-gray">
+            <p class="text-secondary font-semibold text-base text-left w-2/3">Risques encourus</p>
             <div class="self-center transition-all -rotate-90">
               <img src="/svgs/arrow_blue.svg" class="w-5 transition-all" alt="show more" />
             </div>
           </button>
-          <div class="background-dropdown hidden mt-2 px-2 pb-3 pt-3 rounded-2xl">
+          <div class="background-dropdown hidden mt-1 mb-3 px-5 py-4 rounded-xl text-base leading-relaxed">
             {{ .Params.risks | markdownify }}
           </div>
         </div>
@@ -94,14 +94,14 @@
 
         {{/* Don't Do dropdown */}}
         {{ if .Params.dontDo }}
-        <div class="my-2">
-          <button class="w-full flex flex-row justify-between drop-down__item h-fit">
-            <p class="text-dark_gray text-left w-2/3">Ne pas faire</p>
+        <div>
+          <button class="gp-toggle w-full flex flex-row justify-between items-center drop-down__item h-fit py-2.5 border-t border-gray">
+            <p class="text-secondary font-semibold text-base text-left w-2/3">Ne pas faire</p>
             <div class="self-center transition-all -rotate-90">
               <img src="/svgs/arrow_blue.svg" class="w-5 transition-all" alt="show more" />
             </div>
           </button>
-          <div class="background-dropdown mb-2 hidden mt-2 px-2 py-0 pb-3 pt-3 rounded-lg">
+          <div class="background-dropdown hidden mt-1 mb-3 px-5 py-4 rounded-xl text-base leading-relaxed">
             <div class="dont-do-section">
               <div>
                 {{ .Params.dontDo | markdownify }}
@@ -114,14 +114,14 @@
         {{/* Tool dropdown — résolution de l'UUID vers la collection tools */}}
         {{ $tool := partial "get-tool.html" . }}
         {{ with $tool }}
-        <div class="my-2">
-          <button class="w-full flex flex-row justify-between drop-down__item h-fit">
-            <p class="text-dark_gray text-left w-2/3">Outil disponible</p>
+        <div>
+          <button class="gp-toggle w-full flex flex-row justify-between items-center drop-down__item h-fit py-2.5 border-t border-gray">
+            <p class="text-secondary font-semibold text-base text-left w-2/3">Outil disponible</p>
             <div class="self-center transition-all -rotate-90">
               <img src="/svgs/arrow_blue.svg" class="w-5 transition-all" alt="show more" />
             </div>
           </button>
-          <div class="background-dropdown hidden mt-2 px-2 pb-3 pt-3 rounded-2xl">
+          <div class="background-dropdown hidden mt-1 mb-3 px-5 py-4 rounded-xl text-base leading-relaxed">
             <p class="font-semibold text-dark_gray mb-1">{{ .Params.name }}</p>
             {{ with .Params.description }}
             <p class="text-sm text-dark_gray/70 mb-3">{{ . }}</p>
@@ -199,21 +199,14 @@
   document.addEventListener('DOMContentLoaded', function () {
     const checkboxes = document.querySelectorAll('.progress-checkbox');
 
-    function getCardColor(isChecked) {
-      const isDark = document.documentElement.classList.contains('dark');
-      if (isChecked) {
-        return isDark ? 'rgb(28, 74, 43)' : 'rgb(213, 241, 207)';
-      }
-      return '';
-    }
 
     function loadChecklistState() {
       const checklistState = JSON.parse(localStorage.getItem('checklistState')) || {};
       checkboxes.forEach((checkbox) => {
-        const parentDiv = checkbox.closest('.rounded-md');
+        const parentDiv = checkbox.closest('.gp-card');
         const checkboxId = checkbox.getAttribute('data-id');
         checkbox.checked = checklistState[checkboxId]?.checked || false;
-        parentDiv.style.backgroundColor = getCardColor(checkbox.checked);
+        parentDiv.classList.toggle('is-done', checkbox.checked);
       });
     }
 
@@ -226,23 +219,13 @@
       localStorage.setItem('checklistState', JSON.stringify(checklistState));
     }
 
-    function updateAllCardColors() {
-      checkboxes.forEach((checkbox) => {
-        const parentDiv = checkbox.closest('.rounded-md');
-        parentDiv.style.backgroundColor = getCardColor(checkbox.checked);
-      });
-    }
-
     checkboxes.forEach((checkbox) => {
-      const parentDiv = checkbox.closest('.rounded-md');
+      const parentDiv = checkbox.closest('.gp-card');
       checkbox.addEventListener('change', () => {
-        parentDiv.style.backgroundColor = getCardColor(checkbox.checked);
+        parentDiv.classList.toggle('is-done', checkbox.checked);
         saveChecklistState();
       });
     });
-
-    document.getElementById('theme-toggle')?.addEventListener('click', updateAllCardColors);
-    document.getElementById('theme-toggle-mobile')?.addEventListener('click', updateAllCardColors);
 
     loadChecklistState();
   });
@@ -251,28 +234,25 @@
 <style>
   .progress-container {
     width: 100%;
-    height: 20px;
-    background-color: white;
-    border-radius: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
     overflow: hidden;
     position: relative;
-    padding: 2px;
+    padding: 0;
   }
   .progress-bar {
     height: 100%;
-    background-color: #153E60;
+    background-color: #FFFFFF;
     width: 0;
     transition: width 0.3s ease;
-    border-radius: 10px;
+    border-radius: 9999px;
   }
   html.dark .progress-container {
-    background-color: #334155 !important;
+    background-color: rgba(255, 255, 255, 0.15) !important;
   }
   html.dark .progress-bar {
     background-color: #89D0FF !important;
-  }
-  html.dark .rounded-md {
-    background-color: #1e293b;
   }
 </style>
 

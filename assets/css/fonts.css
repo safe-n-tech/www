@@ -1,46 +1,66 @@
-@font-face {
-    font-family: "Marianne";
-    src: url("/fonts/Marianne-Bold.otf") format("opentype");
-    font-weight: 700;
-    font-style: normal;
-}
+/* Police Marianne, auto-hébergée dans static/fonts/ (pas de CDN : CSP font-src 'self' + RGPD).
+   font-display: swap affiche le texte immédiatement avec la police de secours. */
 
 @font-face {
     font-family: "Marianne";
-    src: url("/fonts/Marianne-Medium.otf") format("opentype");
-    font-weight: 500;
+    src: url("/fonts/Marianne-Light.otf") format("opentype");
+    font-weight: 300;
     font-style: normal;
-}
-@font-face {
-    font-family: "Marianne";
-    src: url("/fonts/Marianne-MediumItalic.otf") format("opentype");
-    font-weight: 500;
-    font-style: italic;
+    font-display: swap;
 }
 
 @font-face {
     font-family: "Marianne";
     src: url("/fonts/Marianne-Regular.otf") format("opentype");
-    font-style: normal;
     font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
+
 @font-face {
     font-family: "Marianne";
     src: url("/fonts/Marianne-RegularItalic.otf") format("opentype");
     font-weight: 400;
     font-style: italic;
+    font-display: swap;
 }
 
 @font-face {
     font-family: "Marianne";
-    src: url("/fonts/Marianne-Light.otf") format("opentype");
+    src: url("/fonts/Marianne-Medium.otf") format("opentype");
+    font-weight: 500 600;
     font-style: normal;
-    font-weight: 300;
-}
-@font-face {
-    font-family: "Marianne";
-    src: url("/fonts/Marianne-LightItalic.otf") format("opentype");
-    font-weight: 300;
-    font-style: italic;
+    font-display: swap;
 }
 
+@font-face {
+    font-family: "Marianne";
+    src: url("/fonts/Marianne-MediumItalic.otf") format("opentype");
+    font-weight: 500 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Marianne";
+    src: url("/fonts/Marianne-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Marianne";
+    src: url("/fonts/Marianne-BoldItalic.otf") format("opentype");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Marianne";
+    src: url("/fonts/Marianne-ExtraBold.otf") format("opentype");
+    font-weight: 800 900;
+    font-style: normal;
+    font-display: swap;
+}

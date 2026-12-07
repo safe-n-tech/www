@@ -6,13 +6,13 @@
 
 {{ define "main" }}
 <!-- Main Section -->
-<section class="relative flex flex-col align-center px-4 text-white" style="background: linear-gradient(to bottom right, #153E60, #0449B8)">
-  <div class="max-w-md md:ml-12 mt-20">
+<section class="relative flex flex-col text-white hero-gradient">
+  <div class="hero-crumbs container">
     {{ partial "breadcrumb" (dict "page" . ) }}
   </div>
-  <h1 class="h1 text-4xl md:text-5xl font-semibold w-fit md:mx-auto max-w-screen-lg text-center mt-6">{{ .Title }}</h1>
+  <h1 class="page-title mt-6">{{ .Title }}</h1>
   {{ if .Params.description }}
-  <p class="w-fit mb-20 mx-auto my-7 text-center max-w-screen-md leading-relaxed px-4 text-white/90">{{ .Params.description }}</p>
+  <p class="page-lead mb-20 mt-5">{{ .Params.description }}</p>
   {{ else }}
   <div class="mb-20"></div>
   {{ end }}

@@ -3,18 +3,17 @@
 {{ end }}
 
 {{ define "main" }}
-<section class="relative flex flex-col align-center px-4 text-white"
-  style="background: linear-gradient(to bottom right, #153E60, #0449B8)">
-  <div class="max-w-md md:ml-12 my-20">
+<section class="relative flex flex-col text-white hero-gradient">
+  <div class="hero-crumbs container pb-10 md:pb-12">
     {{ partial "breadcrumb" (dict "page" . ) }}
   </div>
-  <h1 class="h1 mb-20 text-5xl font-semibold w-fit md:mx-auto max-w-screen-lg">{{ .Title }}</h1>
+  <h1 class="page-title mb-20">{{ .Title }}</h1>
 </section>
 
 <section class="container text-dark_gray flex flex-col gap-8 py-16">
   <div class="flex flex-col gap-4">
-    <h2 class="bg-white px-12 py-8 rounded-lg font-bold">1. Édition du site</h2>
-    <div class="bg-white px-12 py-8 rounded-lg flex flex-col gap-6">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-secondary mt-6 px-1">1. Édition du site</h2>
+    <div class="card px-6 py-6 md:px-10 md:py-8 gap-6 text-lg leading-relaxed">
       <div>En vertu de <a class="color-blue underline"
           href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000801164#LEGIARTI000042038977">l'article 6 de la loi
           n° 2004-575 du 21 juin 2004</a> pour la confiance dans l'économie numérique, il est précisé aux utilisateurs
@@ -35,8 +34,8 @@
   </div>
 
   <div class="flex flex-col gap-4">
-    <h2 class="bg-white px-12 py-8 rounded-lg font-bold">2. Propriété intellectuelle et contrefaçons</h2>
-    <div class="bg-white px-12 py-8 rounded-lg flex flex-col gap-6">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-secondary mt-6 px-1">2. Propriété intellectuelle et contrefaçons</h2>
+    <div class="card px-6 py-6 md:px-10 md:py-8 gap-6 text-lg leading-relaxed">
       <p>L'association CyberNeTic est propriétaire des droits
         de propriété intellectuelle et détient les droits d’usage sur tous les éléments accessibles sur le site
         internet, notamment les textes, images, graphismes, logos, vidéos, architecture, icônes et sons.</p>
@@ -52,8 +51,8 @@
   </div>
 
   <div class="flex flex-col gap-4">
-    <h2 class="bg-white px-12 py-8 rounded-lg font-bold">3. Limitations de responsabilité</h2>
-    <div class="bg-white px-12 py-8 rounded-lg flex flex-col gap-6">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-secondary mt-6 px-1">3. Limitations de responsabilité</h2>
+    <div class="card px-6 py-6 md:px-10 md:py-8 gap-6 text-lg leading-relaxed">
       <p>L'association CyberNeTic ne pourra être tenue pour
         responsable des dommages directs et indirects causés au matériel de l’utilisateur, lors de l’accès au site <a
           class="color-blue underline" href="/">Safe N Tech</a></p>
@@ -76,8 +75,8 @@
   </div>
 
   <div class="flex flex-col gap-4">
-    <h2 class="bg-white px-12 py-8 rounded-lg font-bold">4. CNIL et gestion des données personnelles</h2>
-    <div class="bg-white px-12 py-8 rounded-lg flex flex-col gap-6">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-secondary mt-6 px-1">4. CNIL et gestion des données personnelles</h2>
+    <div class="card px-6 py-6 md:px-10 md:py-8 gap-6 text-lg leading-relaxed">
       <p>Conformément aux dispositions de la <a class="color-blue underline"
           href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000886460">loi 78-17 du 6 janvier 1978</a> modifiée,
         l’utilisateur du site <a class="color-blue underline" href="/">Safe N Tech</a>
@@ -85,8 +84,8 @@
     </div>
 
     <div class="flex flex-col gap-4">
-      <h2 class="bg-white px-12 py-8 rounded-lg font-bold">5. Liens hypertextes et cookies</h2>
-      <div class="bg-white px-12 py-8 rounded-lg flex flex-col gap-6">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-secondary mt-6 px-1">5. Liens hypertextes et cookies</h2>
+      <div class="card px-6 py-6 md:px-10 md:py-8 gap-6 text-lg leading-relaxed">
         <p>Le site <a class="color-blue underline" href="/">Safe N Tech</a> contient des
           liens hypertextes vers d’autres sites et dégage toute responsabilité à propos de ces liens externes ou des
           liens créés par d’autres sites vers <a class="color-blue underline" href="/">Safe N Tech</a>.</p>
@@ -101,8 +100,8 @@
     </div>
 
     <div class="flex flex-col gap-4">
-      <h2 class="bg-white px-12 py-8 rounded-lg font-bold">6. Mesure d'audience</h2>
-      <div class="bg-white px-12 py-8 rounded-lg flex flex-col gap-6">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-secondary mt-6 px-1">6. Mesure d'audience</h2>
+      <div class="card px-6 py-6 md:px-10 md:py-8 gap-6 text-lg leading-relaxed">
         <p>Le site utilise deux outils de mesure d'audience sans cookie :</p>
         <ul class="list-disc pl-6 flex flex-col gap-2">
           <li><a class="color-blue underline" href="https://plausible.io/" target="_blank" rel="noopener noreferrer">Plausible</a>,
@@ -115,8 +114,8 @@
     </div>
 
     <div class="flex flex-col gap-4">
-      <h2 class="bg-white px-12 py-8 rounded-lg font-bold">7. Droit applicable et attribution de juridiction</h2>
-      <div class="bg-white px-12 py-8 rounded-lg flex flex-col gap-6">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-secondary mt-6 px-1">7. Droit applicable et attribution de juridiction</h2>
+      <div class="card px-6 py-6 md:px-10 md:py-8 gap-6 text-lg leading-relaxed">
         <p>Tout litige en relation avec l’utilisation du site <a class="color-blue underline" href="/">Safe N Tech</a>
           est soumis au droit français. En dehors des cas où
           la loi ne le permet pas, il est fait attribution exclusive de juridiction aux tribunaux compétents.</p>
@@ -124,8 +123,8 @@
     </div>
 
     <div class="flex flex-col gap-4">
-      <h2 class="bg-white px-12 py-8 rounded-lg font-bold">8. Crédits</h2>
-      <div class="bg-white px-12 py-8 rounded-lg flex flex-col gap-6">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-secondary mt-6 px-1">8. Crédits</h2>
+      <div class="card px-6 py-6 md:px-10 md:py-8 gap-6 text-lg leading-relaxed">
         <div>
           <h3 class="font-semibold mb-4">Porteurs du projet</h3>
           <p>Marlène Dulaurans : présidente de l'association CyberNeTic</p>

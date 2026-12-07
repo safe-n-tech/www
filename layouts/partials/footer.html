@@ -1,33 +1,63 @@
-<footer class="bg-white">
-    <section class="container flex flex-col gap-8 h-auto text-dark_grey py-10 md:py-16 mt-6">
-        <section class="flex flex-col md:flex-row md:justify-between gap-10">
-            <a href="/" class="text-primary self-center"><img src="/svgs/logo.svg" alt="Safe N Tech"></a>
-            <ul class="text-dark_gray flex flex-col md:flex-row md:justify-center gap-5">
-                {{ range .Site.Menus.header }}
-                <li><a href="{{ .URL }}" class="text-label">{{ .Name }}</a></li>
-                {{ end }}
-                <li><a href="/a-propos" class="text-label">À propos</a></li>
-            </ul>
-        </section>
+<footer class="site-footer bg-white border-t border-gray mt-10">
+    <div class="container flex flex-col gap-10 py-12 md:py-16 text-dark_gray">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+            <div class="flex flex-col gap-4 max-w-xs">
+                <a href="/" class="w-fit rounded-lg" aria-label="Safe N Tech, accueil">
+                    <img src="/svgs/logo.svg" alt="" class="h-10 w-auto dark:hidden">
+                    <img src="/svgs/white_logo.svg" alt="" class="hidden dark:block h-14 w-auto -my-2 -ml-2">
+                </a>
+                <p class="text-base leading-relaxed">Votre boussole pour profiter du numérique en toute sécurité.</p>
+            </div>
 
+            <nav aria-label="Plan du site" class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-8">
+                {{- range .Site.Menus.header }}
+                {{- if .HasChildren }}
+                <div>
+                    <p class="footer-heading">{{ .Name }}</p>
+                    <ul class="flex flex-col gap-2.5">
+                        {{- range .Children }}
+                        {{- if .HasChildren }}
+                        {{- range .Children }}
+                        <li><a href="{{ .URL }}" class="footer-link">{{ .Name }}</a></li>
+                        {{- end }}
+                        {{- else }}
+                        <li><a href="{{ .URL }}" class="footer-link">{{ .Name }}</a></li>
+                        {{- end }}
+                        {{- end }}
+                    </ul>
+                </div>
+                {{- end }}
+                {{- end }}
+                <div>
+                    <p class="footer-heading">Ressources</p>
+                    <ul class="flex flex-col gap-2.5">
+                        {{- range .Site.Menus.header }}
+                        {{- if not .HasChildren }}
+                        <li><a href="{{ .URL }}" class="footer-link">{{ .Name }}</a></li>
+                        {{- end }}
+                        {{- end }}
+                        <li><a href="/a-propos" class="footer-link">À propos</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
 
-        <div class="w-full h-0.5 bg-secondary self-center"></div>
+        <div class="w-full h-px bg-gray"></div>
 
-        <div class="flex flex-col md:flex-row md:justify-between items-center gap-4">
-            <div class="flex gap-12 items-center">
+        <div class="flex flex-col md:flex-row md:justify-between items-center gap-6">
+            <div class="footer-logos flex flex-wrap justify-center gap-6 md:gap-10 items-center">
                 <img src="/images/logo-d2r.png" alt="Logo Division Régionale des Réserves - Gendarmerie"
-                    class="h-16 w-auto">
+                    class="h-14 w-auto">
                 <img src="/images/Gendarmerie_nationale_logo.svg.png" alt="Logo Gendarmerie Nationale"
-                    class="h-16 w-auto">
-                <a href="https://cyberneticproject.eu/" target="_blank" rel="noopener noreferrer">
-                    <img src="/images/logo-cybernetic.svg" alt="Logo Cybernetic" class="h-10 w-auto">
+                    class="h-14 w-auto">
+                <a href="https://cyberneticproject.eu/" target="_blank" rel="noopener noreferrer" class="rounded-lg">
+                    <img src="/images/logo-cybernetic.svg" alt="Logo Cybernetic" class="h-9 w-auto">
                 </a>
             </div>
 
-            <ul class="text-dark_gray">
-                <li><a href="/legal" class="text-label">Mentions légales</a></li>
+            <ul class="flex items-center gap-6 text-sm">
+                <li><a href="/legal" class="footer-link">Mentions légales</a></li>
             </ul>
         </div>
-
-    </section>
+    </div>
 </footer>

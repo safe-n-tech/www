@@ -1,11 +1,11 @@
 {{ define "main" }}
 <section
-  class="relative flex flex-col align-center px-4 text-white" style="background: linear-gradient(to bottom right, #153E60, #0449B8)">
-  <div class="max-w-md md:ml-12 my-20">
+  class="relative flex flex-col text-white hero-gradient">
+  <div class="hero-crumbs container pb-10 md:pb-12">
     {{ partial "breadcrumb" (dict "page" . ) }}
   </div>
-  <h1 class="h1 text-5xl font-semibold w-fit md:mx-auto max-w-screen-lg">{{ .Title }}</h1>
-  <p class="w-fit mb-20 mx-auto my-7">Qui sont les fondateurs de ce projet ? Quelle est l'origine de cette idée ?
+  <h1 class="page-title">{{ .Title }}</h1>
+  <p class="page-lead mb-20 mt-5">Qui sont les fondateurs de ce projet ? Quelle est l'origine de cette idée ?
     Apprenez-en davantage sur l'équipe de Safe N Tech.</p>
   </div>
 </section>
@@ -13,8 +13,8 @@
 
 <section class="container text-dark_gray flex flex-col gap-8 py-16">
   <div class="flex flex-col gap-4">
-    <h2 class="bg-white px-12 py-8 rounded-lg font-bold">A l’origine du projet</h2>
-    <div class="bg-white px-12 py-8 rounded-lg flex flex-col gap-6">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-secondary mt-6 px-1">A l’origine du projet</h2>
+    <div class="card px-6 py-6 md:px-10 md:py-8 gap-6 text-lg leading-relaxed">
       <p>À l’origine du projet, un constat simple : la nécessité d’ancrer de bonnes pratiques informatiques dans notre
         routine quotidienne pour éviter de nous exposer à des risques et menaces en ligne. Avec l’avènement des
         nouvelles technologies, adopter une “hygiène informatique” devient un enjeu capital.</p>
@@ -30,8 +30,8 @@
   </div>
 
   <div class="flex flex-col gap-4">
-    <h2 class="bg-white px-12 py-8 rounded-lg font-bold">Fonctionnement du site</h2>
-    <div class="bg-white px-12 py-8 rounded-lg flex flex-col gap-6">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-secondary mt-6 px-1">Fonctionnement du site</h2>
+    <div class="card px-6 py-6 md:px-10 md:py-8 gap-6 text-lg leading-relaxed">
       <p>Cette plateforme met à votre disposition plusieurs onglets dans lesquels vous pouvez retrouver certains des
         comportements maladroits voire préjudiciables que vous tenez en ligne et qui vous exposent à de grands risques.
       </p>
@@ -43,8 +43,8 @@
   </div>
 
   <div class="flex flex-col gap-4">
-    <h2 class="bg-white px-12 py-8 rounded-lg font-bold">Les thématiques</h2>
-    <div class="bg-white px-12 py-8 rounded-lg flex flex-col gap-6">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-secondary mt-6 px-1">Les thématiques</h2>
+    <div class="card px-6 py-6 md:px-10 md:py-8 gap-6 text-lg leading-relaxed">
       <p>Les bonnes pratiques sont un ensemble de conseils que vous pouvez adopter pour sécuriser l’usage que vous
         faites de l’informatique et des outils numériques. Ces conseils se veulent avant tout constructifs et
         bienveillants. L’objectif est de sécuriser la navigation des utilisateurs sans que cela ne soit contraignant.
@@ -54,8 +54,8 @@
   </div>
 
   <div class="flex flex-col gap-4">
-    <h2 class="bg-white px-12 py-8 rounded-lg font-bold">Le test</h2>
-    <div class="bg-white px-12 py-8 rounded-lg flex flex-col gap-6">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-secondary mt-6 px-1">Le test</h2>
+    <div class="card px-6 py-6 md:px-10 md:py-8 gap-6 text-lg leading-relaxed">
       <p>L’onglet “quiz”, vous permet de tester votre hygiène informatique. Répondez le plus honnêtement possible aux
         questions. L’objectif est simplement d’auto-évaluer vos pratiques et de voir comment vous pourriez les améliorer
         grâce à de bonnes pratiques.</p>

@@ -17,12 +17,16 @@ module.exports = {
         green: '#1C4A2B',
         orange: '#DC8930',
         red: '#CF4339',
-        light_gray: '#F6F5F5',
-        gray: '#E0E0E0',
-        dark_gray: '#424242',
+        light_gray: '#F4F6F9',
+        gray: '#E2E7EE',
+        dark_gray: '#3D4756',
         white: '#FFFFFF',
         light_white: '#F5F7FA',
         black: '#000000',
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(16, 38, 64, 0.04), 0 1px 3px rgba(16, 38, 64, 0.06)',
+        'card-hover': '0 10px 24px -8px rgba(16, 38, 64, 0.18), 0 2px 6px rgba(16, 38, 64, 0.06)',
       },
       data: {
         selected: 'selected="true"',
@@ -33,8 +37,8 @@ module.exports = {
       },
     },
     fontFamily: {
-      sans: ['Arial', 'sans-serif'],
-      display: ['Montserrat']
+      sans: ['Marianne', 'ui-sans-serif', 'system-ui', 'Arial', 'sans-serif'],
+      display: ['Marianne', 'ui-sans-serif', 'system-ui', 'Arial', 'sans-serif']
     },
     container: {
       center: true,

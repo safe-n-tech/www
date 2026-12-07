@@ -1,8 +1,9 @@
 {{ define "main" }}
 <template id="template-choices-item">
   <button data-selected="false" class="
-                col-span-full text-center text-sm md:text-base bg-white rounded-full py-4 px-4
-                data-selected:bg-secondary data-selected:text-white hover:bg-gray
+                quiz-choice col-span-full text-left text-base md:text-lg leading-snug bg-white rounded-2xl py-4 px-5
+                border-2 border-gray shadow-card hover:border-primary/40
+                data-selected:bg-secondary data-selected:border-secondary data-selected:text-white
               ">
     <span class="choice-text"></span>
   </button>
@@ -10,7 +11,7 @@
 <template id="template-choices-correction">
   <span data-selected="false" data-correct="false" data-correct-selected="false" data-wrong="false"
     data-wrong-selected="false" class="
-              col-span-full text-center bg-white text-center rounded-full py-4 px-4
+              col-span-full text-left text-base leading-snug bg-white rounded-2xl py-4 px-5 border-2 border-gray
               data-selected:bg-secondary data-selected:text-white
               data-correct:border-green data-correct:text-green data-correct:border-2
               data-correctSelected:border-green data-correctSelected:bg-green data-correctSelected:text-white

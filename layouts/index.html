@@ -1,60 +1,57 @@
 {{ define "main" }}
 
-<section class="relative w-full pt-8 md:pb-2" style="background: linear-gradient(to bottom right, #153E60, #0449B8)">
-    <div class="container flex flex-col md:flex-row">
-        <div class="md:h-[40rem] md:flex md:flex-col md:justify-center">
-            <div class="flex w-full justify-center hidden md:block my-8 md:justify-start">
-                <img src="/svgs/white_logo.svg" alt="Logo de Safe N Tech">
-            </div>
-            <h1 class="md:text-left text-white text-3xl md:text-5xl my-8 text-h1 md:mx-0 max-w-[700px]">« Et si nous profitions pleinement du numérique… en toute sécurité ? »</h1>
-            <p class="md:text-left text-white mb-4 font-bold italic">"Ça ne m'arrivera jamais, je connais les risques."</p>
-            <p class="md:text-left text-white">Beaucoup pensent être à l'abri… jusqu'au jour où ils sont victimes d'une attaque.
+<section class="relative w-full hero-gradient">
+    <div class="container flex flex-col md:flex-row md:items-center gap-8 py-12 md:py-20">
+        <div class="md:flex md:flex-col md:justify-center md:basis-3/5">
+            <h1 class="text-white text-4xl md:text-5xl xl:text-[3.4rem] font-extrabold leading-[1.08] mb-6 max-w-[720px]">« Et si nous profitions pleinement du numérique… en toute sécurité ? »</h1>
+            <p class="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-white/90 text-base italic mb-5">"Ça ne m'arrivera jamais, je connais les risques."</p>
+            <p class="text-white/85 text-lg md:text-xl leading-relaxed max-w-[620px]">Beaucoup pensent être à l'abri… jusqu'au jour où ils sont victimes d'une attaque.
                 Adoptez dès aujourd'hui les bons réflexes : évaluez vos habitudes, renforcez vos protections
                 et naviguez en toute confiance.</p>
-            <div class="flex gap-2 flex-wrap md:flex-nowrap w-full my-12" id="hero-nav">
+            <div class="flex gap-2.5 flex-wrap w-full mt-10" id="hero-nav">
 
                 <!-- 1. Qui suis-je -->
                 <div class="relative hero-dropdown shrink-0">
-                    <button class="hero-dropdown-toggle flex items-center gap-1.5 whitespace-nowrap text-white border-2 border-white rounded-xl font-semibold text-sm px-3 py-2.5" aria-expanded="false">
+                    <button class="hero-dropdown-toggle btn-hero" aria-expanded="false">
                         Qui suis-je
                         <svg class="hero-chevron w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
-                    <div class="hero-dropdown-menu hidden absolute top-full left-0 mt-2 w-52 bg-white rounded-xl shadow-lg z-50 overflow-hidden">
-                        <a href="/mineurs/" class="flex items-center gap-2 px-4 py-3 text-secondary hover:bg-light_gray text-sm font-medium"><i data-lucide="gamepad-2" class="w-4 h-4"></i> Mineur / Ado</a>
-                        <a href="/parents/" class="flex items-center gap-2 px-4 py-3 text-secondary hover:bg-light_gray text-sm font-medium"><i data-lucide="users" class="w-4 h-4"></i> Parent / Adulte</a>
-                        <a href="/seniors/" class="flex items-center gap-2 px-4 py-3 text-secondary hover:bg-light_gray text-sm font-medium"><i data-lucide="user" class="w-4 h-4"></i> Senior</a>
-                        <a href="/aide-pro/" class="flex items-center gap-2 px-4 py-3 text-secondary hover:bg-light_gray text-sm font-medium"><i data-lucide="briefcase" class="w-4 h-4"></i> Professionnel</a>
+                    <div class="hero-dropdown-menu hidden absolute top-full left-0 mt-2 w-56 bg-white rounded-2xl border border-gray shadow-card-hover z-50 overflow-hidden p-1.5">
+                        <a href="/mineurs/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="gamepad-2" class="w-4 h-4 text-primary"></i> Mineur / Ado</a>
+                        <a href="/parents/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="users" class="w-4 h-4 text-primary"></i> Parent / Adulte</a>
+                        <a href="/seniors/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="user" class="w-4 h-4 text-primary"></i> Senior</a>
+                        <a href="/aide-pro/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="briefcase" class="w-4 h-4 text-primary"></i> Professionnel</a>
                     </div>
                 </div>
 
                 <!-- 2. Me tester -->
                 <div class="relative hero-dropdown shrink-0">
-                    <button class="hero-dropdown-toggle flex items-center gap-1.5 whitespace-nowrap text-white border-2 border-white rounded-xl font-semibold text-sm px-3 py-2.5" aria-expanded="false">
+                    <button class="hero-dropdown-toggle btn-hero" aria-expanded="false">
                         Me tester
                         <svg class="hero-chevron w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
-                    <div class="hero-dropdown-menu hidden absolute top-full left-0 mt-2 w-60 bg-white rounded-xl shadow-lg z-50 overflow-hidden">
-                        <a href="/quizz/" class="flex items-center gap-2 px-4 py-3 text-secondary hover:bg-light_gray text-sm font-medium"><i data-lucide="shield" class="w-4 h-4"></i> Hygiène informatique</a>
-                        <a href="/quizz-culture-generale/" class="flex items-center gap-2 px-4 py-3 text-secondary hover:bg-light_gray text-sm font-medium"><i data-lucide="brain" class="w-4 h-4"></i> Culture générale cyber</a>
-                        <a href="/mineurs/" class="flex items-center gap-2 px-4 py-3 text-secondary hover:bg-light_gray text-sm font-medium"><i data-lucide="joystick" class="w-4 h-4"></i> CyberBorder (mineurs)</a>
+                    <div class="hero-dropdown-menu hidden absolute top-full left-0 mt-2 w-64 bg-white rounded-2xl border border-gray shadow-card-hover z-50 overflow-hidden p-1.5">
+                        <a href="/quizz/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="shield" class="w-4 h-4 text-primary"></i> Hygiène informatique</a>
+                        <a href="/quizz-culture-generale/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="brain" class="w-4 h-4 text-primary"></i> Culture générale cyber</a>
+                        <a href="/mineurs/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="joystick" class="w-4 h-4 text-primary"></i> CyberBorder (mineurs)</a>
                     </div>
                 </div>
 
                 <!-- 3. Mes données ont-elles fuité -->
                 <a href="/verification/#{{ "Données personnelles et Mots de passe" | anchorize }}"
-                    class="shrink-0 flex items-center whitespace-nowrap text-white border-2 border-white rounded-xl font-semibold text-sm px-3 py-2.5">
+                    class="shrink-0 btn-hero">
                     Mes données ont-elles fuité ?
                 </a>
 
                 <!-- 4. Pas le temps de lire -->
                 <a href="/pas-le-temps-de-lire/"
-                    class="shrink-0 flex items-center whitespace-nowrap text-white border-2 border-white rounded-xl font-semibold text-sm px-3 py-2.5">
+                    class="shrink-0 btn-hero">
                     Pas le temps de lire
                 </a>
 
                 <!-- 5. Je suis victime -->
                 <a href="/je-suis-victime/"
-                    class="shrink-0 flex items-center whitespace-nowrap text-white bg-red border-2 border-red rounded-xl font-semibold text-sm px-3 py-2.5">
+                    class="shrink-0 btn-hero danger">
                     Je suis victime
                 </a>
 
@@ -101,70 +98,70 @@
                 })();
             </script>
         </div>
-        <div class="flex justify-center items-center md:justify-end w-full justify-center reactive">
-            <img class="w-4/6 h-auto md:min-w-[15rem] object-fit" src="/images/hero.svg" alt="Icône page Accueil">
+        <div class="flex justify-center items-center md:justify-end w-full md:basis-2/5 reactive">
+            <img class="w-3/5 md:w-full max-w-[420px] h-auto drop-shadow-[0_20px_40px_rgba(4,73,184,0.35)]" src="/images/hero.svg" alt="Icône page Accueil">
         </div>
     </div>
 </section>
 
 <section class="relative w-full py-16 md:py-24">
-    <div class="container flex flex-col gap-10">
+    <div class="container flex flex-col gap-14">
         <div class="text-center">
-            <h2 class="text-dark_gray text-3xl font-bold mb-4">Explorez le site</h2>
-            <p class="text-dark_gray opacity-80 max-w-2xl mx-auto">
+            <h2 class="text-secondary text-3xl md:text-4xl font-extrabold mb-4">Explorez le site</h2>
+            <p class="text-dark_gray text-lg max-w-2xl mx-auto">
                 Tout ce dont vous avez besoin pour naviguer en toute sécurité, au même endroit.
             </p>
         </div>
 
         <!-- Profils utilisateurs -->
         <div>
-            <h3 class="text-secondary font-semibold text-lg mb-4 uppercase tracking-wide">Je suis…</h3>
+            <h3 class="eyebrow">Je suis…</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <a href="/mineurs/" class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-all border border-transparent hover:border-secondary flex flex-col justify-between select-none cursor-pointer">
+                <a href="/mineurs/" class="group card justify-between">
                     <div>
-                        <div class="mb-3"><i data-lucide="gamepad-2" class="w-8 h-8 text-secondary"></i></div>
-                        <h4 class="text-secondary font-bold text-lg mb-2">Mineur / Ado</h4>
-                        <p class="text-sm text-dark_gray leading-relaxed">Teste tes réflexes avec le jeu interactif CyberBorder et apprends à surfer et jouer en toute sécurité.</p>
+                        <div class="icon-chip mb-4"><i data-lucide="gamepad-2" class="w-6 h-6"></i></div>
+                        <h4 class="text-secondary font-bold text-xl mb-2">Mineur / Ado</h4>
+                        <p class="text-base text-dark_gray leading-relaxed">Teste tes réflexes avec le jeu interactif CyberBorder et apprends à surfer et jouer en toute sécurité.</p>
                     </div>
-                    <span class="mt-5 text-secondary text-sm font-semibold group-hover:underline flex items-center gap-1">
+                    <span class="card-link">
                         Découvrir
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </span>
                 </a>
 
-                <a href="/parents/" class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-all border border-transparent hover:border-secondary flex flex-col justify-between select-none cursor-pointer">
+                <a href="/parents/" class="group card justify-between">
                     <div>
-                        <div class="mb-3"><i data-lucide="users" class="w-8 h-8 text-secondary"></i></div>
-                        <h4 class="text-secondary font-bold text-lg mb-2">Parent</h4>
-                        <p class="text-sm text-dark_gray leading-relaxed">Accompagnez votre enfant en ligne : contrôle parental, grooming, revenge porn, prévention et dialogue.</p>
+                        <div class="icon-chip mb-4"><i data-lucide="users" class="w-6 h-6"></i></div>
+                        <h4 class="text-secondary font-bold text-xl mb-2">Parent</h4>
+                        <p class="text-base text-dark_gray leading-relaxed">Accompagnez votre enfant en ligne : contrôle parental, grooming, revenge porn, prévention et dialogue.</p>
                     </div>
-                    <span class="mt-5 text-secondary text-sm font-semibold group-hover:underline flex items-center gap-1">
+                    <span class="card-link">
                         Découvrir le guide
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </span>
                 </a>
 
-                <a href="/seniors/" class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-all border border-transparent hover:border-secondary flex flex-col justify-between select-none cursor-pointer">
+                <a href="/seniors/" class="group card justify-between">
                     <div>
-                        <div class="mb-3"><i data-lucide="user" class="w-8 h-8 text-secondary"></i></div>
-                        <h4 class="text-secondary font-bold text-lg mb-2">Senior</h4>
-                        <p class="text-sm text-dark_gray leading-relaxed">Déjouez les pièges et fausses urgences, protégez vos documents d'identité et trouvez les contacts utiles.</p>
+                        <div class="icon-chip mb-4"><i data-lucide="user" class="w-6 h-6"></i></div>
+                        <h4 class="text-secondary font-bold text-xl mb-2">Senior</h4>
+                        <p class="text-base text-dark_gray leading-relaxed">Déjouez les pièges et fausses urgences, protégez vos documents d'identité et trouvez les contacts utiles.</p>
                     </div>
-                    <span class="mt-5 text-secondary text-sm font-semibold group-hover:underline flex items-center gap-1">
+                    <span class="card-link">
                         Découvrir le guide
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </span>
                 </a>
 
-                <a href="/aide-pro/" class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-all border border-transparent hover:border-secondary flex flex-col justify-between select-none cursor-pointer">
+                <a href="/aide-pro/" class="group card justify-between">
                     <div>
-                        <div class="mb-3"><i data-lucide="briefcase" class="w-8 h-8 text-secondary"></i></div>
-                        <h4 class="text-secondary font-bold text-lg mb-2">Professionnel / TPME</h4>
-                        <p class="text-sm text-dark_gray leading-relaxed">Sécurisez votre TPE/PME : bonnes pratiques cyber, assurance et fiches réflexes en cas de piratage.</p>
+                        <div class="icon-chip mb-4"><i data-lucide="briefcase" class="w-6 h-6"></i></div>
+                        <h4 class="text-secondary font-bold text-xl mb-2">Professionnel / TPME</h4>
+                        <p class="text-base text-dark_gray leading-relaxed">Sécurisez votre TPE/PME : bonnes pratiques cyber, assurance et fiches réflexes en cas de piratage.</p>
                     </div>
-                    <span class="mt-5 text-secondary text-sm font-semibold group-hover:underline flex items-center gap-1">
+                    <span class="card-link">
                         Accéder aux conseils
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </span>
                 </a>
             </div>
@@ -172,29 +169,29 @@
 
         <!-- Se tester -->
         <div>
-            <h3 class="text-secondary font-semibold text-lg mb-4 uppercase tracking-wide">Me tester</h3>
+            <h3 class="eyebrow">Me tester</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <a href="/quizz-culture-generale/" class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-all border border-transparent hover:border-secondary flex flex-col justify-between select-none cursor-pointer">
+                <a href="/quizz-culture-generale/" class="group card justify-between">
                     <div>
-                        <div class="mb-3"><i data-lucide="brain" class="w-8 h-8 text-secondary"></i></div>
-                        <h4 class="text-secondary font-bold text-lg mb-2">Culture générale cybersécurité</h4>
-                        <p class="text-sm text-dark_gray leading-relaxed">Testez vos connaissances sur les grandes notions de la cybersécurité : phishing, mots de passe, ransomware…</p>
+                        <div class="icon-chip mb-4"><i data-lucide="brain" class="w-6 h-6"></i></div>
+                        <h4 class="text-secondary font-bold text-xl mb-2">Culture générale cybersécurité</h4>
+                        <p class="text-base text-dark_gray leading-relaxed">Testez vos connaissances sur les grandes notions de la cybersécurité : phishing, mots de passe, ransomware…</p>
                     </div>
-                    <span class="mt-5 text-secondary text-sm font-semibold group-hover:underline flex items-center gap-1">
+                    <span class="card-link">
                         Démarrer le quiz
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </span>
                 </a>
 
-                <a href="/quizz/" class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-all border border-transparent hover:border-secondary flex flex-col justify-between select-none cursor-pointer">
+                <a href="/quizz/" class="group card justify-between">
                     <div>
-                        <div class="mb-3"><i data-lucide="shield" class="w-8 h-8 text-secondary"></i></div>
-                        <h4 class="text-secondary font-bold text-lg mb-2">Hygiène numérique</h4>
-                        <p class="text-sm text-dark_gray leading-relaxed">Évaluez vos habitudes numériques au quotidien et identifiez vos points d'amélioration concrets.</p>
+                        <div class="icon-chip mb-4"><i data-lucide="shield" class="w-6 h-6"></i></div>
+                        <h4 class="text-secondary font-bold text-xl mb-2">Hygiène numérique</h4>
+                        <p class="text-base text-dark_gray leading-relaxed">Évaluez vos habitudes numériques au quotidien et identifiez vos points d'amélioration concrets.</p>
                     </div>
-                    <span class="mt-5 text-secondary text-sm font-semibold group-hover:underline flex items-center gap-1">
+                    <span class="card-link">
                         Démarrer le quiz
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </span>
                 </a>
             </div>
@@ -202,53 +199,53 @@
 
         <!-- Ressources -->
         <div>
-            <h3 class="text-secondary font-semibold text-lg mb-4 uppercase tracking-wide">Ressources</h3>
+            <h3 class="eyebrow">Ressources</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <a href="/boite-a-outils/" class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-all border border-transparent hover:border-secondary flex flex-col justify-between select-none cursor-pointer">
+                <a href="/boite-a-outils/" class="group card justify-between">
                     <div>
-                        <div class="mb-3"><i data-lucide="wrench" class="w-8 h-8 text-secondary"></i></div>
-                        <h4 class="text-secondary font-bold text-lg mb-2">Boîte à outils</h4>
-                        <p class="text-sm text-dark_gray leading-relaxed">Une sélection d'outils fiables et gratuits pour renforcer votre sécurité numérique au quotidien.</p>
+                        <div class="icon-chip mb-4"><i data-lucide="wrench" class="w-6 h-6"></i></div>
+                        <h4 class="text-secondary font-bold text-xl mb-2">Boîte à outils</h4>
+                        <p class="text-base text-dark_gray leading-relaxed">Une sélection d'outils fiables et gratuits pour renforcer votre sécurité numérique au quotidien.</p>
                     </div>
-                    <span class="mt-5 text-secondary text-sm font-semibold group-hover:underline flex items-center gap-1">
+                    <span class="card-link">
                         Voir les outils
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </span>
                 </a>
 
-                <a href="/mille-bugs/" class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-all border border-transparent hover:border-secondary flex flex-col justify-between select-none cursor-pointer">
+                <a href="/mille-bugs/" class="group card justify-between">
                     <div>
-                        <div class="mb-3"><i data-lucide="bug" class="w-8 h-8 text-secondary"></i></div>
-                        <h4 class="text-secondary font-bold text-lg mb-2">Mille Bugs</h4>
-                        <p class="text-sm text-dark_gray leading-relaxed">Découvrez les menaces et arnaques du moment : exemples réels, décryptage et conseils pour ne pas tomber dans le piège.</p>
+                        <div class="icon-chip mb-4"><i data-lucide="bug" class="w-6 h-6"></i></div>
+                        <h4 class="text-secondary font-bold text-xl mb-2">Mille Bugs</h4>
+                        <p class="text-base text-dark_gray leading-relaxed">Découvrez les menaces et arnaques du moment : exemples réels, décryptage et conseils pour ne pas tomber dans le piège.</p>
                     </div>
-                    <span class="mt-5 text-secondary text-sm font-semibold group-hover:underline flex items-center gap-1">
+                    <span class="card-link">
                         Voir les menaces
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </span>
                 </a>
 
-                <a href="/verification/#{{ "Données personnelles et Mots de passe" | anchorize }}" class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-all border border-transparent hover:border-secondary flex flex-col justify-between select-none cursor-pointer">
+                <a href="/verification/#{{ "Données personnelles et Mots de passe" | anchorize }}" class="group card justify-between">
                     <div>
-                        <div class="mb-3"><i data-lucide="search" class="w-8 h-8 text-secondary"></i></div>
-                        <h4 class="text-secondary font-bold text-lg mb-2">Mes données ont-elles fuité ?</h4>
-                        <p class="text-sm text-dark_gray leading-relaxed">Vérifiez si vos adresses e-mail ou mots de passe ont été compromis lors de fuites de données connues.</p>
+                        <div class="icon-chip mb-4"><i data-lucide="search" class="w-6 h-6"></i></div>
+                        <h4 class="text-secondary font-bold text-xl mb-2">Mes données ont-elles fuité ?</h4>
+                        <p class="text-base text-dark_gray leading-relaxed">Vérifiez si vos adresses e-mail ou mots de passe ont été compromis lors de fuites de données connues.</p>
                     </div>
-                    <span class="mt-5 text-secondary text-sm font-semibold group-hover:underline flex items-center gap-1">
+                    <span class="card-link">
                         Vérifier maintenant
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </span>
                 </a>
 
-                <a href="/definitions/" class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-all border border-transparent hover:border-secondary flex flex-col justify-between select-none cursor-pointer sm:col-span-2 lg:col-span-1">
+                <a href="/definitions/" class="group card justify-between sm:col-span-2 lg:col-span-1">
                     <div>
-                        <div class="mb-3"><i data-lucide="book-open" class="w-8 h-8 text-secondary"></i></div>
-                        <h4 class="text-secondary font-bold text-lg mb-2">Glossaire</h4>
-                        <p class="text-sm text-dark_gray leading-relaxed">Ransomware, phishing, RGPD… Retrouvez les définitions claires de tous les termes clés de la cybersécurité.</p>
+                        <div class="icon-chip mb-4"><i data-lucide="book-open" class="w-6 h-6"></i></div>
+                        <h4 class="text-secondary font-bold text-xl mb-2">Glossaire</h4>
+                        <p class="text-base text-dark_gray leading-relaxed">Ransomware, phishing, RGPD… Retrouvez les définitions claires de tous les termes clés de la cybersécurité.</p>
                     </div>
-                    <span class="mt-5 text-secondary text-sm font-semibold group-hover:underline flex items-center gap-1">
+                    <span class="card-link">
                         Consulter le glossaire
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </span>
                 </a>
             </div>

@@ -9,16 +9,17 @@
    VARIABLES DE THEME (clair / sombre)
    ============================================ */
 :root {
-  --color-bg:           #F6F5F5;
+  --color-bg:           #F4F6F9;
   --color-surface:      #FFFFFF;
-  --color-surface-2:    #EDEDEC;
+  --color-surface-2:    #EDF1F6;
   --color-text:         #153E60;
-  --color-text-muted:   #424242;
-  --color-border:       #E0E0E0;
-  --color-progress-bg:  #e0e0e0;
-  --color-input-bg:     #f0f0f0;
-  --color-dropdown-bg:  #F6F5F5;
-  --color-circular-bg:  #F6F5F5;
+  --color-text-muted:   #3D4756;
+  --color-accent:       #0449B8;
+  --color-border:       #E2E7EE;
+  --color-progress-bg:  #E2E7EE;
+  --color-input-bg:     #F4F6F9;
+  --color-dropdown-bg:  #F4F6F9;
+  --color-circular-bg:  #F4F6F9;
   --color-shadow:       0 4px 6px -1px rgba(0,0,0,.10), 0 2px 4px -2px rgba(0,0,0,.10);
   /* Accents des icônes vectorielles (page "Pas le temps de lire") */
   --icon-accent:        #0284c7;
@@ -29,8 +30,9 @@ html.dark {
   --color-bg:           #0f172a;
   --color-surface:      #1e293b;
   --color-surface-2:    #253348;
-  --color-text:         #89D0FF;
-  --color-text-muted:   #cbd5e1;
+  --color-text:         #E8EEF6;
+  --color-text-muted:   #B8C4D4;
+  --color-accent:       #89D0FF;
   --color-border:       #334155;
   --color-progress-bg:  #334155;
   --color-input-bg:     #1e293b;
@@ -58,27 +60,61 @@ html.dark body {
 
 /* Header / navbar */
 html.dark #menu-navbar {
-  background-color: var(--color-surface);
-  box-shadow: var(--color-shadow);
+  background-color: rgba(15, 23, 42, 0.82);
+  border-color: var(--color-border);
 }
 
 html.dark #menu-links {
   background-color: var(--color-surface);
+  border-color: var(--color-border);
 }
 
-/* Navigation liens */
-html.dark #menu-navbar a,
-html.dark #menu-links a {
+html.dark #menu-links .menu-children {
+  border-color: var(--color-border);
+}
+
+html.dark #menu-backdrop {
+  background-color: rgba(2, 6, 23, 0.5);
+}
+
+html.dark #navbar-search-input {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+html.dark #navbar-search-input:focus {
+  border-color: #89D0FF;
+}
+
+html.dark #navbar-search kbd {
+  background-color: var(--color-bg);
+  border-color: var(--color-border);
   color: var(--color-text-muted);
 }
 
-html.dark #menu-navbar a[aria-selected="true"],
+html.dark #navbar-search-results {
+  border-color: var(--color-border);
+}
+
+html.dark #navbar-search-results .search-result:hover,
+html.dark #menu-toggle:hover,
+html.dark #theme-toggle:hover,
+html.dark .menu-accordion:hover {
+  background-color: var(--color-surface-2);
+}
+
+/* Navigation liens */
+html.dark #menu-links a,
+html.dark #menu-links button {
+  color: var(--color-text);
+}
+
 html.dark #menu-links a[aria-selected="true"] {
-  background-color: #153E60;
+  background-color: #1e4a6e;
   color: #FFFFFF;
 }
 
-html.dark #menu-navbar a:hover,
 html.dark #menu-links a:hover {
   background-color: var(--color-surface-2);
 }
@@ -98,6 +134,10 @@ html.dark footer a {
 }
 
 /* Classes texte Tailwind overrides */
+html.dark .text-primary {
+  color: var(--color-accent) !important;
+}
+
 html.dark .text-secondary,
 html.dark .md\:text-secondary {
   color: var(--color-text) !important;
@@ -166,15 +206,10 @@ html.dark input[type="checkbox"] {
 }
 
 /* Sections avec bg-light_gray sur le body */
-html.dark section:not([class*="bg-secondary"]):not([style*="linear-gradient"]) {
+html.dark section:not([class*="bg-secondary"]):not(.hero-gradient) {
   background-color: var(--color-bg);
 }
 
-/* Lien menu mobile bg-light_gray */
-html.dark #menu-links li a {
-  background-color: var(--color-surface-2);
-  color: var(--color-text-muted);
-}
 
 /* Bottom nav fade */
 html.dark .bottom-nav-section {
@@ -182,51 +217,65 @@ html.dark .bottom-nav-section {
 }
 
 /* Separateur footer */
-html.dark footer .bg-secondary {
-  opacity: 0.4;
+html.dark footer .bg-gray {
+  background-color: var(--color-border);
+}
+
+html.dark footer {
+  border-color: var(--color-border);
+}
+
+html.dark footer .footer-heading {
+  color: var(--color-text);
+}
+
+html.dark footer a.footer-link:hover {
+  color: #89D0FF;
+}
+
+/* Survols "hover:bg-light_gray" : gris clair -> surface sombre */
+html.dark .hover\:bg-light_gray:hover {
+  background-color: var(--color-surface-2) !important;
 }
 
 /* ============================================
    BOUTONS EN DARK MODE
    ============================================ */
 
-/* btn-primary : fond blanc -> texte #153E60 devient invisible sur fond sombre.
-   On le passe en outline bleu clair. */
+/* btn-primary : plein bleu marine -> plein bleu clair */
 html.dark .btn-primary {
-  color: #89D0FF !important;
-  background-color: transparent !important;
+  color: #0f172a !important;
+  background-color: #89D0FF !important;
   border-color: #89D0FF !important;
 }
 html.dark .btn-primary:hover {
-  background-color: #89D0FF !important;
-  color: #0f172a !important;
-  border-color: #89D0FF !important;
+  background-color: #B5E1FF !important;
+  border-color: #B5E1FF !important;
+}
+html.dark .btn-primary:disabled {
+  background-color: #334155 !important;
+  border-color: #334155 !important;
+  color: #94a3b8 !important;
 }
 
-/* btn-secondary hover ajuste */
-html.dark .btn-secondary:hover {
-  background-color: rgba(137, 208, 255, 0.12) !important;
-  color: #89D0FF !important;
-}
-
-/* btn-secondary.blue */
 html.dark .btn-secondary.blue {
-  background-color: #1e4a6e !important;
+  background-color: #89D0FF !important;
   border-color: #89D0FF !important;
+  color: #0f172a !important;
 }
 html.dark .btn-secondary.blue:hover {
-  background-color: #89D0FF !important;
-  color: #0f172a !important;
+  background-color: #B5E1FF !important;
 }
 
-/* btn-tertiary : border-secondary reste navy -> bordure bleu clair */
+/* btn-tertiary : contour */
 html.dark .btn-tertiary {
-  border-color: #89D0FF !important;
-  color: #89D0FF !important;
+  background-color: transparent !important;
+  border-color: #475569 !important;
+  color: var(--color-text) !important;
 }
 html.dark .btn-tertiary:hover {
-  background-color: #89D0FF !important;
-  color: #0f172a !important;
+  border-color: #89D0FF !important;
+  color: #89D0FF !important;
 }
 
 /* ============================================
@@ -243,9 +292,8 @@ html.dark #menu-toggle img[src*="icon_burger"] {
   filter: invert(0.7);
 }
 
-/* Icone forward menu mobile */
-html.dark #menu-links img[src*="icon_forward"] {
-  filter: invert(0.6) sepia(1) saturate(2) hue-rotate(185deg);
+html.dark input[type="checkbox"] {
+  accent-color: #4ADE80;
 }
 
 /* Logos footer sombres */
@@ -261,6 +309,20 @@ html.dark footer img[src*="logo-cybernetic"] {
   filter: brightness(1.3);
 }
 
+/* Logos partenaires : affiches tels quels sur une tuile claire */
+html.dark footer .footer-logos img {
+  filter: none;
+  background-color: #E8EEF6;
+  border-radius: 12px;
+  padding: 6px;
+  box-sizing: content-box;
+}
+
+/* Chevrons du menu */
+html.dark #menu-links svg {
+  color: var(--color-text-muted);
+}
+
 /* ============================================
    TRANSITION DOUCE
    ============================================ */
@@ -268,9 +330,47 @@ html, body, header, footer, main, section, div, a, button, p, h1, h2, h3, h4 {
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
 a {
   text-decoration: none;
   text-underline-offset: 4px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0449B8;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: #89D0FF;
+  }
+
+  ::selection {
+    background-color: rgba(137, 208, 255, 0.45);
+  }
 }
 
 @layer components {
@@ -288,19 +388,19 @@ a {
   }
 
   .text-h1 {
-    @apply text-5xl font-bold;
+    @apply text-5xl font-extrabold leading-[1.1];
   }
 
   .text-h2 {
-    @apply text-3xl font-medium;
+    @apply text-3xl font-bold leading-tight;
   }
 
   .text-h3 {
-    @apply text-2xl font-medium;
+    @apply text-2xl font-bold leading-snug;
   }
 
   .text-h4 {
-    @apply text-xl font-medium;
+    @apply text-xl font-semibold leading-snug;
   }
 
   .text-body {
@@ -311,36 +411,216 @@ a {
     @apply text-base;
   }
 
+  /* Boutons : base commune */
+  .btn-primary,
+  .btn-secondary,
+  .btn-tertiary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 px-6 py-3 text-base font-semibold leading-tight transition-colors duration-200 md:text-lg;
+  }
+
+  /* Plein : action principale sur fond clair */
   .btn-primary {
-    @apply text-[#153E60] bg-white text-base md:text-xl rounded-xl font-semibold px-5 py-4 border-2 border-white;
+    @apply border-secondary bg-secondary text-white shadow-card;
   }
 
   .btn-primary:hover {
-    @apply bg-[#153E60] text-white border-2 border-white;
+    @apply border-primary bg-primary text-white;
   }
 
+  .btn-primary:disabled {
+    @apply cursor-not-allowed shadow-none;
+  }
+
+  /* Contour clair : sur les bandeaux bleus */
   .btn-secondary {
-    @apply text-white border-2 text-base md:text-xl rounded-xl font-semibold px-5 py-4;
-  }
-
-  .btn-secondary.blue {
-    @apply text-white bg-secondary border-0;
+    @apply border-white/60 bg-white/10 text-white backdrop-blur-sm;
   }
 
   .btn-secondary:hover {
-    @apply text-secondary bg-white;
+    @apply border-white bg-white text-secondary;
+  }
+
+  .btn-secondary.blue {
+    @apply border-secondary bg-secondary text-white shadow-card backdrop-blur-none;
   }
 
   .btn-secondary.blue:hover {
-    @apply bg-white text-secondary;
+    @apply border-primary bg-primary text-white;
   }
 
+  /* Contour : action secondaire sur fond clair */
   .btn-tertiary {
-    @apply border-2 border-secondary text-secondary rounded-xl text-base md:text-xl font-semibold px-5 py-4;
+    @apply border-gray bg-white text-secondary;
   }
 
   .btn-tertiary:hover {
-    @apply text-white bg-secondary;
+    @apply border-secondary text-secondary;
+  }
+
+  /* Petits boutons du bandeau d'accueil */
+  .btn-hero {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/40 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-200;
+  }
+
+  .btn-hero:hover,
+  .btn-hero[aria-expanded="true"] {
+    @apply border-white bg-white text-secondary;
+  }
+
+  .btn-hero.danger {
+    @apply border-red bg-red text-white;
+  }
+
+  .btn-hero.danger:hover {
+    @apply border-[#B8352C] bg-[#B8352C] text-white;
+  }
+
+  /* Bandeau (hero) commun */
+  .hero-gradient {
+    background-color: #153E60;
+    background-image:
+      radial-gradient(ellipse 60% 80% at 85% 10%, rgba(137, 208, 255, 0.22), transparent 60%),
+      radial-gradient(ellipse 50% 60% at 0% 100%, rgba(4, 73, 184, 0.55), transparent 70%),
+      linear-gradient(135deg, #153E60 0%, #0B3F8F 55%, #0449B8 100%);
+  }
+
+  html.dark .hero-gradient {
+    background-color: #0B1B33;
+    background-image:
+      radial-gradient(ellipse 60% 80% at 85% 10%, rgba(137, 208, 255, 0.14), transparent 60%),
+      radial-gradient(ellipse 50% 60% at 0% 100%, rgba(4, 73, 184, 0.35), transparent 70%),
+      linear-gradient(135deg, #0B1B33 0%, #0E2B57 55%, #123F86 100%);
+  }
+
+  /* Carte commune */
+  .card {
+    @apply flex flex-col rounded-2xl border border-gray bg-white p-6 shadow-card transition duration-200;
+  }
+
+  a.card:hover,
+  .card-hover:hover {
+    @apply -translate-y-0.5 border-primary/30 shadow-card-hover;
+  }
+
+  html.dark .card {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: none;
+  }
+
+  html.dark a.card:hover,
+  html.dark .card-hover:hover {
+    border-color: rgba(137, 208, 255, 0.45);
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Pastille d'icone */
+  .icon-chip {
+    @apply inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary;
+  }
+
+  html.dark .icon-chip {
+    background-color: rgba(137, 208, 255, 0.12);
+    color: #89D0FF;
+  }
+
+  .card-link {
+    @apply mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary;
+  }
+
+  .card-link svg {
+    @apply transition-transform duration-200;
+  }
+
+  a.card:hover .card-link svg {
+    @apply translate-x-1;
+  }
+
+  html.dark .card-link {
+    color: #89D0FF;
+  }
+
+  /* Pied de page */
+  .footer-heading {
+    @apply mb-3 text-sm font-bold uppercase tracking-[0.1em] text-secondary;
+  }
+
+  .footer-link {
+    @apply text-base text-dark_gray transition-colors hover:text-primary;
+  }
+
+  /* En-tete des pages internes */
+  .hero-crumbs {
+    @apply pt-8 md:pt-10;
+  }
+
+  .page-title {
+    @apply mx-auto max-w-screen-lg px-4 text-center text-4xl font-extrabold leading-[1.1] text-white md:text-5xl;
+  }
+
+  .page-lead {
+    @apply mx-auto max-w-3xl px-4 text-center text-lg leading-relaxed text-white/85 md:text-xl;
+  }
+
+  /* Badges de niveau (checklists) */
+  .badge-level {
+    @apply h-fit shrink-0 items-center whitespace-nowrap rounded-full px-3 py-1 text-sm font-bold;
+  }
+
+  .badge-essentiel {
+    @apply bg-primary/10 text-primary;
+  }
+
+  .badge-basique {
+    @apply bg-green/10 text-green;
+  }
+
+  .badge-avance {
+    @apply bg-red/10 text-red;
+  }
+
+  html.dark .badge-essentiel {
+    background-color: rgba(137, 208, 255, 0.14);
+    color: #89D0FF !important;
+  }
+
+  html.dark .badge-basique {
+    background-color: rgba(74, 222, 128, 0.14);
+    color: #86EFAC;
+  }
+
+  html.dark .badge-avance {
+    background-color: rgba(251, 113, 133, 0.14);
+    color: #FDA4AF;
+  }
+
+  /* Carte de bonne pratique cochee */
+  .gp-card.is-done {
+    background-color: #F0FAF2;
+    border-color: #A7DDB3;
+  }
+
+  html.dark .gp-card.is-done {
+    background-color: rgba(28, 74, 43, 0.45);
+    border-color: rgba(74, 222, 128, 0.35);
+  }
+
+  html.dark .gp-toggle {
+    border-color: var(--color-border);
+  }
+
+  /* Intertitre de section ("Je suis...", "Me tester"...) */
+  .eyebrow {
+    @apply mb-4 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.12em] text-primary;
+  }
+
+  .eyebrow::after {
+    content: '';
+    @apply h-px flex-1 bg-gray;
+  }
+
+  html.dark .eyebrow::after {
+    background-color: var(--color-border);
   }
 
   .border-perso-light-gray {
@@ -388,7 +668,15 @@ a {
   }
 
   .breadcrumb {
-    @apply w-full flex flex-row flex-wrap text-label gap-2 whitespace-nowrap text-ellipsis overflow-hidden;
+    @apply w-full flex flex-row flex-wrap text-sm gap-2 whitespace-nowrap text-ellipsis overflow-hidden text-white/75;
+  }
+
+  .breadcrumb a {
+    @apply text-white/90 decoration-white/40 hover:decoration-white;
+  }
+
+  .breadcrumb li:last-child {
+    @apply font-semibold text-white;
   }
 
   .breadcrumb-item {
@@ -397,11 +685,13 @@ a {
 }
 
 input[type="checkbox"] {
-  width: 32px;
-  height: 32px;
-  border: 1px solid #ccc;
-  background-color: #f0f0f0;
-  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid #C5CEDA;
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  accent-color: #1C4A2B;
+  cursor: pointer;
 }
 
 input[type="checkbox"]:checked {
@@ -417,7 +707,7 @@ input[type="checkbox"]:checked {
 }
 
 .background-dropdown {
-  background-color: #F6F5F5;
+  background-color: #F4F6F9;
 }
 
 .progress-container {
@@ -457,7 +747,7 @@ html.dark .progress-bar {
   width: 225px;
   height: 225px;
   border-radius: 50%;
-  background-color: #F6F5F5;
+  background-color: #F4F6F9;
   position: absolute;
   z-index: 1;
 }

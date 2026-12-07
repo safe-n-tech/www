@@ -6,25 +6,27 @@
 <div x-data="{ largeText: false }" :class="largeText ? 'text-lg md:text-xl' : ''">
 
   <!-- Header -->
-  <section class="relative flex flex-col align-center px-4 text-white" style="background: linear-gradient(to bottom right, #153E60, #0449B8)">
-    <div class="max-w-md md:ml-12 mt-20">
-      {{ partial "breadcrumb" (dict "page" . ) }}
-    </div>
-    
-    <!-- Accessibility Control -->
-    <div class="absolute top-24 right-4 md:right-12 z-10">
+  <section class="relative flex flex-col text-white hero-gradient">
+    <div class="hero-crumbs container flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4">
+      <div class="min-w-0 flex-1">
+        {{ partial "breadcrumb" (dict "page" . ) }}
+      </div>
+
+      <!-- Accessibility Control -->
+      <div class="shrink-0">
       <button @click="largeText = !largeText" 
-        class="bg-white/20 hover:bg-white/30 text-white font-semibold py-2 px-4 rounded-full border border-white/40 flex items-center gap-2 text-sm transition-all focus:outline-none cursor-pointer">
+        class="bg-white/15 hover:bg-white hover:text-secondary text-white font-semibold py-2 px-4 rounded-full border border-white/40 flex items-center gap-2 text-sm transition-colors cursor-pointer">
         <span class="flex items-center gap-1.5">
           <span x-text="largeText ? 'Format de texte standard' : 'Agrandir le texte'"></span>
           <i data-lucide="search" class="w-4 h-4" x-show="!largeText"></i>
         </span>
       </button>
+      </div>
     </div>
 
-    <h1 class="h1 text-4xl md:text-5xl font-semibold w-fit md:mx-auto max-w-screen-lg text-center mt-6">{{ .Title }}</h1>
+    <h1 class="page-title mt-2">{{ .Title }}</h1>
     {{ if .Params.description }}
-    <p class="w-fit mb-20 mx-auto my-7 text-center max-w-screen-md leading-relaxed px-4">{{ .Params.description }}</p>
+    <p class="page-lead mb-20 mt-5">{{ .Params.description }}</p>
     {{ else }}
     <div class="mb-20"></div>
     {{ end }}
