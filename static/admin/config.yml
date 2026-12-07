@@ -17,9 +17,8 @@ backend:
     deleteMedia: Delete “{{path}}”
     openAuthoring: Message {{message}}
 
-# Workflow éditorial : chaque modification crée une branche + pull request (Brouillon →
-# En relecture → Prêt). Rien n'arrive sur main, donc en production, sans un clic sur « Publier ».
-publish_mode: editorial_workflow
+# Pas de publish_mode: editorial_workflow : choix volontaire, les modifications faites dans le
+# CMS sont commitées directement sur main et mises en ligne sans pull request.
 
 auth:
   email_claim: email
