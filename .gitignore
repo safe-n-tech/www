@@ -13,3 +13,6 @@ package-lock.json
 .DS_Store
 .idea
 .claude
+# Fichiers de sauvegarde
+*.bak
+*.bak-*
