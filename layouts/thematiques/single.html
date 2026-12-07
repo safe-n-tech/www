@@ -36,6 +36,27 @@
 
 <section class="container text-dark_gray mt-12 md:mt-16 mb-20">
 
+  {{/* Fiches pratiques téléchargeables (champ optionnel "fiches" de la thématique) */}}
+  {{ with .Params.fiches }}
+  <div class="mb-10">
+    <h2 class="text-xl md:text-2xl font-bold text-secondary mb-4 flex items-center gap-2">
+      <i data-lucide="file-text" class="w-5 h-5"></i> Fiches pratiques à télécharger
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {{ range . }}
+      <div class="card p-5 flex flex-col gap-2">
+        <p class="font-bold text-base md:text-lg text-secondary">{{ .name }}</p>
+        {{ with .description }}<p class="text-sm text-dark_gray leading-relaxed">{{ . }}</p>{{ end }}
+        <a href="{{ .pdf }}" download
+          class="mt-auto pt-2 inline-flex items-center gap-2 self-start bg-secondary text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-secondary/80 transition-colors">
+          <i data-lucide="download" class="w-4 h-4"></i> Télécharger la fiche{{ with .size }} ({{ . }} PDF){{ end }}
+        </a>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+
   {{/* Get all good-practices belonging to this thematique, sorted by level: essentiel > basique > avance */}}
   {{ $allGPs := (where .Site.Pages "Section" "good-practices") }}
   {{ $themGPs := where $allGPs ".Params.thematique" "eq" .Params.uuid }}

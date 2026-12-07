@@ -54,6 +54,15 @@ collections:
       - { label: Lien vidéo Youtube, name: videoUrl, required: false }
       - { label: Sous-titre, name: subtitle, required: false }
       - { label: Description, name: description, required: false, widget: text }
+      - label: Fiches pratiques à télécharger
+        name: fiches
+        widget: list
+        required: false
+        fields:
+          - { label: Nom de la fiche, name: name, widget: string }
+          - { label: Description, name: description, widget: text, required: false }
+          - { label: URL du document (ex. /pdf/ma-fiche.pdf), name: pdf, widget: string }
+          - { label: Taille (ex. 1,2 Mo), name: size, widget: string, required: false }
 
   # --- COLLECTION OUTILS ---
   - name: tools
