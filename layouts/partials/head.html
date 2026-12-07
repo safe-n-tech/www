@@ -1,4 +1,14 @@
 {{ $t := mul 1000 (time "2016-05-28T10:30:00.00+10:00").Unix }}
+{{- /*
+  Politique de sécurité du contenu (CSP) en <meta> : le site est servi par Garage (Deuxfleurs),
+  qui ne permet pas d'ajouter des en-têtes HTTP. Elle limite les domaines autorisés à fournir
+  scripts, styles, polices, iframes et requêtes. Doit rester avant tout <script>.
+  'unsafe-eval' est requis par Alpine.js, 'unsafe-inline' par les scripts inline des templates.
+  Les directives frame-ancestors / X-Frame-Options ne fonctionnent PAS en <meta> : elles
+  doivent être ajoutées côté serveur.
+*/ -}}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://unpkg.com https://plausible.io https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.safe-n-tech.org https://safentech.goatcounter.com; connect-src 'self' https://plausible.io https://safentech.goatcounter.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Script anti-flash thème : doit être le tout premier élément -->
 <script>
   (function() {

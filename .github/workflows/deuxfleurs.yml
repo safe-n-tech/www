@@ -4,28 +4,35 @@ on:
   push:
     branches: [ "main" ]
 
+# Le workflow n'a besoin que de lire le dépôt : on retire tout autre droit au GITHUB_TOKEN.
+permissions:
+  contents: read
+
 jobs:
   build_and_deploy:
     name: Compilation du site Hugo et déploiement Deuxfleurs
     runs-on: ubuntu-latest
     steps:
 
+    # Les actions sont épinglées par SHA de commit (et non par tag/branche) :
+    # un tag ou une branche peut être réécrit, un SHA non.
     - name: Récupération des données
-      uses: actions/checkout@v3
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         submodules: true
+        persist-credentials: false
 
     - name: Installation de Node
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
         node-version: 'lts/*'
         cache: 'yarn'
 
     - name: Installation des dépendances JavaScript
-      run: yarn install
+      run: yarn install --frozen-lockfile
 
     - name: Installation de Hugo
-      uses: noesya/actions-hugo@release
+      uses: noesya/actions-hugo@bba0d73ed03acd9cab65a094b98a016ff962396a # branche release au 2025-05-24
       with:
         hugo-version: '0.145.0'
         extended: true
