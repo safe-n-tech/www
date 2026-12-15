@@ -122,10 +122,17 @@ html.dark .thematique-percent {
 
     {{ $themGPs := where $allGPs ".Params.thematique" $thematique.Params.uuid }}
 
+    {{/* Same order as the checklist on the thematique page (essentiel > basique > avance):
+         the stored state is an array indexed in that order */}}
+    {{ $essentiels := where $themGPs ".Params.niveau" "eq" "essentiel" }}
+    {{ $basiques   := where $themGPs ".Params.niveau" "eq" "basique" }}
+    {{ $avances    := where $themGPs ".Params.niveau" "eq" "avance" }}
+    {{ $sortedGPs  := $essentiels | append $basiques | append $avances }}
+
     {{/* Per-item weight: essentiel=1, basique=2, avance=3 */}}
     {{ $weights     := slice }}
     {{ $totalWeight := 0 }}
-    {{ range $themGPs }}
+    {{ range $sortedGPs }}
       {{ $w := 1 }}
       {{ if eq .Params.niveau "basique" }}{{ $w = 2 }}{{ end }}
       {{ if eq .Params.niveau "avance"  }}{{ $w = 3 }}{{ end }}
@@ -142,7 +149,7 @@ html.dark .thematique-percent {
             cx="100" cy="100" r="88"
             id="ring-progress-{{ $thematique.Params.uuid }}"
             data-uuid="{{ $thematique.Params.uuid }}"
-            data-total-items="{{ len $themGPs }}"
+            data-total-items="{{ len $sortedGPs }}"
             data-weights='{{ $weights | jsonify }}'
             data-total-weight="{{ $totalWeight }}" />
         </svg>
