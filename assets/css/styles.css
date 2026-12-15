@@ -143,6 +143,15 @@ html.dark .md\:text-secondary {
   color: var(--color-text) !important;
 }
 
+html.dark .text-secondary\/40,
+html.dark .text-secondary\/70 {
+  color: var(--color-text-muted);
+}
+
+html.dark .group:hover .group-hover\:text-secondary {
+  color: var(--color-text);
+}
+
 html.dark .text-dark_gray,
 html.dark .text-dark_gray\/80,
 html.dark .text-dark_gray\/60,
@@ -285,11 +294,6 @@ html.dark .btn-tertiary:hover {
 /* Icones thematiques (SVG/PNG sombres sur fond sombre) */
 html.dark img[src*="/icons/thematiques/"] {
   filter: brightness(0) saturate(100%) invert(74%) sepia(37%) saturate(836%) hue-rotate(175deg) brightness(1.04);
-}
-
-/* Icone burger menu */
-html.dark #menu-toggle img[src*="icon_burger"] {
-  filter: invert(0.7);
 }
 
 html.dark input[type="checkbox"] {

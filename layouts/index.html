@@ -14,13 +14,13 @@
                 <div class="relative hero-dropdown shrink-0">
                     <button class="hero-dropdown-toggle btn-hero" aria-expanded="false">
                         Qui suis-je
-                        <svg class="hero-chevron w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        {{ partial "icon" (dict "name" "alt-arrow-down" "class" "hero-chevron w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200" "stroke" "2.5") }}
                     </button>
                     <div class="hero-dropdown-menu hidden absolute top-full left-0 mt-2 w-56 bg-white rounded-2xl border border-gray shadow-card-hover z-50 overflow-hidden p-1.5">
-                        <a href="/mineurs/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="gamepad-2" class="w-4 h-4 text-primary"></i> Mineur / Ado</a>
-                        <a href="/parents/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="users" class="w-4 h-4 text-primary"></i> Parent / Adulte</a>
-                        <a href="/seniors/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="user" class="w-4 h-4 text-primary"></i> Senior</a>
-                        <a href="/aide-pro/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="briefcase" class="w-4 h-4 text-primary"></i> Professionnel</a>
+                        <a href="/mineurs/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold">{{ partial "icon" (dict "name" "gamepad" "class" "w-4 h-4 text-primary") }} Mineur / Ado</a>
+                        <a href="/parents/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold">{{ partial "icon" (dict "name" "users-group-rounded" "class" "w-4 h-4 text-primary") }} Parent / Adulte</a>
+                        <a href="/seniors/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold">{{ partial "icon" (dict "name" "user" "class" "w-4 h-4 text-primary") }} Senior</a>
+                        <a href="/aide-pro/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold">{{ partial "icon" (dict "name" "case" "class" "w-4 h-4 text-primary") }} Professionnel</a>
                     </div>
                 </div>
 
@@ -28,12 +28,12 @@
                 <div class="relative hero-dropdown shrink-0">
                     <button class="hero-dropdown-toggle btn-hero" aria-expanded="false">
                         Me tester
-                        <svg class="hero-chevron w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        {{ partial "icon" (dict "name" "alt-arrow-down" "class" "hero-chevron w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200" "stroke" "2.5") }}
                     </button>
                     <div class="hero-dropdown-menu hidden absolute top-full left-0 mt-2 w-64 bg-white rounded-2xl border border-gray shadow-card-hover z-50 overflow-hidden p-1.5">
-                        <a href="/quizz/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="shield" class="w-4 h-4 text-primary"></i> Hygiène informatique</a>
-                        <a href="/quizz-culture-generale/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="brain" class="w-4 h-4 text-primary"></i> Culture générale cyber</a>
-                        <a href="/mineurs/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold"><i data-lucide="joystick" class="w-4 h-4 text-primary"></i> CyberBorder (mineurs)</a>
+                        <a href="/quizz/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold">{{ partial "icon" (dict "name" "shield" "class" "w-4 h-4 text-primary") }} Hygiène informatique</a>
+                        <a href="/quizz-culture-generale/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold">{{ partial "icon" (dict "name" "brain" "class" "w-4 h-4 text-primary") }} Culture générale cyber</a>
+                        <a href="/mineurs/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-secondary hover:bg-light_gray text-sm font-semibold">{{ partial "icon" (dict "name" "gamepad-old" "class" "w-4 h-4 text-primary") }} CyberBorder (mineurs)</a>
                     </div>
                 </div>
 
@@ -119,49 +119,49 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <a href="/mineurs/" class="group card justify-between">
                     <div>
-                        <div class="icon-chip mb-4"><i data-lucide="gamepad-2" class="w-6 h-6"></i></div>
+                        <div class="icon-chip mb-4">{{ partial "icon" (dict "name" "gamepad" "class" "w-6 h-6") }}</div>
                         <h4 class="text-secondary font-bold text-xl mb-2">Mineur / Ado</h4>
                         <p class="text-base text-dark_gray leading-relaxed">Teste tes réflexes avec le jeu interactif CyberBorder et apprends à surfer et jouer en toute sécurité.</p>
                     </div>
                     <span class="card-link">
                         Découvrir
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        {{ partial "icon" (dict "name" "alt-arrow-right" "class" "w-4 h-4" "stroke" "2.5") }}
                     </span>
                 </a>
 
                 <a href="/parents/" class="group card justify-between">
                     <div>
-                        <div class="icon-chip mb-4"><i data-lucide="users" class="w-6 h-6"></i></div>
+                        <div class="icon-chip mb-4">{{ partial "icon" (dict "name" "users-group-rounded" "class" "w-6 h-6") }}</div>
                         <h4 class="text-secondary font-bold text-xl mb-2">Parent</h4>
                         <p class="text-base text-dark_gray leading-relaxed">Accompagnez votre enfant en ligne : contrôle parental, grooming, revenge porn, prévention et dialogue.</p>
                     </div>
                     <span class="card-link">
                         Découvrir le guide
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        {{ partial "icon" (dict "name" "alt-arrow-right" "class" "w-4 h-4" "stroke" "2.5") }}
                     </span>
                 </a>
 
                 <a href="/seniors/" class="group card justify-between">
                     <div>
-                        <div class="icon-chip mb-4"><i data-lucide="user" class="w-6 h-6"></i></div>
+                        <div class="icon-chip mb-4">{{ partial "icon" (dict "name" "user" "class" "w-6 h-6") }}</div>
                         <h4 class="text-secondary font-bold text-xl mb-2">Senior</h4>
                         <p class="text-base text-dark_gray leading-relaxed">Déjouez les pièges et fausses urgences, protégez vos documents d'identité et trouvez les contacts utiles.</p>
                     </div>
                     <span class="card-link">
                         Découvrir le guide
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        {{ partial "icon" (dict "name" "alt-arrow-right" "class" "w-4 h-4" "stroke" "2.5") }}
                     </span>
                 </a>
 
                 <a href="/aide-pro/" class="group card justify-between">
                     <div>
-                        <div class="icon-chip mb-4"><i data-lucide="briefcase" class="w-6 h-6"></i></div>
+                        <div class="icon-chip mb-4">{{ partial "icon" (dict "name" "case" "class" "w-6 h-6") }}</div>
                         <h4 class="text-secondary font-bold text-xl mb-2">Professionnel / TPME</h4>
                         <p class="text-base text-dark_gray leading-relaxed">Sécurisez votre TPE/PME : bonnes pratiques cyber, assurance et fiches réflexes en cas de piratage.</p>
                     </div>
                     <span class="card-link">
                         Accéder aux conseils
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        {{ partial "icon" (dict "name" "alt-arrow-right" "class" "w-4 h-4" "stroke" "2.5") }}
                     </span>
                 </a>
             </div>
@@ -173,25 +173,25 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <a href="/quizz-culture-generale/" class="group card justify-between">
                     <div>
-                        <div class="icon-chip mb-4"><i data-lucide="brain" class="w-6 h-6"></i></div>
+                        <div class="icon-chip mb-4">{{ partial "icon" (dict "name" "brain" "class" "w-6 h-6") }}</div>
                         <h4 class="text-secondary font-bold text-xl mb-2">Culture générale cybersécurité</h4>
                         <p class="text-base text-dark_gray leading-relaxed">Testez vos connaissances sur les grandes notions de la cybersécurité : phishing, mots de passe, ransomware…</p>
                     </div>
                     <span class="card-link">
                         Démarrer le quiz
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        {{ partial "icon" (dict "name" "alt-arrow-right" "class" "w-4 h-4" "stroke" "2.5") }}
                     </span>
                 </a>
 
                 <a href="/quizz/" class="group card justify-between">
                     <div>
-                        <div class="icon-chip mb-4"><i data-lucide="shield" class="w-6 h-6"></i></div>
+                        <div class="icon-chip mb-4">{{ partial "icon" (dict "name" "shield" "class" "w-6 h-6") }}</div>
                         <h4 class="text-secondary font-bold text-xl mb-2">Hygiène numérique</h4>
                         <p class="text-base text-dark_gray leading-relaxed">Évaluez vos habitudes numériques au quotidien et identifiez vos points d'amélioration concrets.</p>
                     </div>
                     <span class="card-link">
                         Démarrer le quiz
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        {{ partial "icon" (dict "name" "alt-arrow-right" "class" "w-4 h-4" "stroke" "2.5") }}
                     </span>
                 </a>
             </div>
@@ -203,49 +203,49 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 <a href="/boite-a-outils/" class="group card justify-between">
                     <div>
-                        <div class="icon-chip mb-4"><i data-lucide="wrench" class="w-6 h-6"></i></div>
+                        <div class="icon-chip mb-4">{{ partial "icon" (dict "name" "wrench" "class" "w-6 h-6") }}</div>
                         <h4 class="text-secondary font-bold text-xl mb-2">Boîte à outils</h4>
                         <p class="text-base text-dark_gray leading-relaxed">Une sélection d'outils fiables et gratuits pour renforcer votre sécurité numérique au quotidien.</p>
                     </div>
                     <span class="card-link">
                         Voir les outils
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        {{ partial "icon" (dict "name" "alt-arrow-right" "class" "w-4 h-4" "stroke" "2.5") }}
                     </span>
                 </a>
 
                 <a href="/mille-bugs/" class="group card justify-between">
                     <div>
-                        <div class="icon-chip mb-4"><i data-lucide="bug" class="w-6 h-6"></i></div>
+                        <div class="icon-chip mb-4">{{ partial "icon" (dict "name" "bug" "class" "w-6 h-6") }}</div>
                         <h4 class="text-secondary font-bold text-xl mb-2">Mille Bugs</h4>
                         <p class="text-base text-dark_gray leading-relaxed">Découvrez les menaces et arnaques du moment : exemples réels, décryptage et conseils pour ne pas tomber dans le piège.</p>
                     </div>
                     <span class="card-link">
                         Voir les menaces
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        {{ partial "icon" (dict "name" "alt-arrow-right" "class" "w-4 h-4" "stroke" "2.5") }}
                     </span>
                 </a>
 
                 <a href="/verification/#{{ "Données personnelles et Mots de passe" | anchorize }}" class="group card justify-between">
                     <div>
-                        <div class="icon-chip mb-4"><i data-lucide="search" class="w-6 h-6"></i></div>
+                        <div class="icon-chip mb-4">{{ partial "icon" (dict "name" "magnifier" "class" "w-6 h-6") }}</div>
                         <h4 class="text-secondary font-bold text-xl mb-2">Mes données ont-elles fuité ?</h4>
                         <p class="text-base text-dark_gray leading-relaxed">Vérifiez si vos adresses e-mail ou mots de passe ont été compromis lors de fuites de données connues.</p>
                     </div>
                     <span class="card-link">
                         Vérifier maintenant
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        {{ partial "icon" (dict "name" "alt-arrow-right" "class" "w-4 h-4" "stroke" "2.5") }}
                     </span>
                 </a>
 
                 <a href="/definitions/" class="group card justify-between sm:col-span-2 lg:col-span-1">
                     <div>
-                        <div class="icon-chip mb-4"><i data-lucide="book-open" class="w-6 h-6"></i></div>
+                        <div class="icon-chip mb-4">{{ partial "icon" (dict "name" "book-2" "class" "w-6 h-6") }}</div>
                         <h4 class="text-secondary font-bold text-xl mb-2">Glossaire</h4>
                         <p class="text-base text-dark_gray leading-relaxed">Ransomware, phishing, RGPD… Retrouvez les définitions claires de tous les termes clés de la cybersécurité.</p>
                     </div>
                     <span class="card-link">
                         Consulter le glossaire
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        {{ partial "icon" (dict "name" "alt-arrow-right" "class" "w-4 h-4" "stroke" "2.5") }}
                     </span>
                 </a>
             </div>

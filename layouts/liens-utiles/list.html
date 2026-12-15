@@ -26,11 +26,11 @@
 
 {{/* Tag definitions: id, label, emoji. Order = display order. */}}
 {{ $tagDefs := slice
-  (dict "id" "mineurs"     "label" "Mineurs / Ados"  "icon" "gamepad-2")
-  (dict "id" "parents"     "label" "Parents"         "icon" "users")
+  (dict "id" "mineurs"     "label" "Mineurs / Ados"  "icon" "gamepad")
+  (dict "id" "parents"     "label" "Parents"         "icon" "users-group-rounded")
   (dict "id" "seniors"     "label" "Seniors"         "icon" "user")
-  (dict "id" "aide-pro"    "label" "Professionnels"  "icon" "briefcase")
-  (dict "id" "particulier" "label" "Particuliers"    "icon" "house")
+  (dict "id" "aide-pro"    "label" "Professionnels"  "icon" "case")
+  (dict "id" "particulier" "label" "Particuliers"    "icon" "home-2")
 }}
 
 <section
@@ -65,7 +65,7 @@
       :class="activeTag === 'all'
         ? 'bg-secondary text-white border-secondary scale-105'
         : 'bg-white text-secondary border-perso hover:bg-light_gray'">
-      <i data-lucide="sparkles" class="w-4 h-4"></i> Tous
+      {{ partial "icon" (dict "name" "stars" "class" "w-4 h-4") }} Tous
       <span class="text-xs opacity-70" x-text="'(' + items.length + ')'"></span>
     </button>
 
@@ -81,7 +81,7 @@
       :class="activeTag === '{{ .id }}'
         ? 'bg-secondary text-white border-secondary scale-105'
         : 'bg-white text-secondary border-perso hover:bg-light_gray'">
-      <i data-lucide="{{ .icon }}" class="w-4 h-4"></i> {{ .label }}
+      {{ partial "icon" (dict "name" .icon "class" "w-4 h-4") }} {{ .label }}
       <span class="text-xs opacity-70">({{ $count }})</span>
     </button>
     {{ end }}
@@ -97,13 +97,7 @@
         <div class="flex flex-col gap-3">
           <div class="flex items-start justify-between gap-3">
             <h3 class="text-secondary font-bold text-lg leading-snug" x-text="item.title"></h3>
-            <svg class="w-4 h-4 text-secondary/40 group-hover:text-secondary transition-colors flex-shrink-0 mt-1"
-              xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
+            {{ partial "icon" (dict "name" "square-top-down" "class" "w-4 h-4 text-secondary/40 group-hover:text-secondary transition-colors flex-shrink-0 mt-1") }}
           </div>
 
           <template x-if="item.description">

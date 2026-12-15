@@ -75,6 +75,7 @@ Les fichiers générés se trouvent dans le dossier `public/`.
     │
     ├── 📁assets/
     │   ├── 📁css/                          Sources Tailwind + styles compilés
+    │   ├── 📁icons/solar/                  Icônes Solar (style Bold Duotone, chevrons et burger en Linear, 480 Design, CC BY 4.0), via partials/icon.html
     │   └── 📁js/                           main.js (UI générale), quiz.js (logique du quiz)
     │
     ├── 📁content/                          Tout le contenu Markdown du site

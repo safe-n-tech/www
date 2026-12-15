@@ -1,0 +1,20 @@
+{{- /*
+  Icône Solar (style « Bold Duotone » ; chevrons et menu burger en « Linear »), insérée en SVG au moment du build.
+  Usage : {{ partial "icon" (dict "name" "shield" "class" "w-4 h-4") }}
+  - name   : nom du fichier dans assets/icons/solar/ (sans .svg)
+  - class  : classes CSS
+  - stroke : épaisseur du trait des icônes Linear (optionnel, 1.5 par défaut)
+  - attrs  : attributs HTML supplémentaires, ex. x-show (optionnel)
+  Pour ajouter une icône : déposer son SVG « Bold Duotone » dans assets/icons/solar/
+  (catalogue : https://icon-sets.iconify.design/solar/).
+  Solar Icon Set par 480 Design, licence CC BY 4.0.
+*/ -}}
+{{- with resources.Get (printf "icons/solar/%s.svg" .name) -}}
+  {{- $svg := strings.TrimSpace .Content -}}
+  {{- with $.stroke }}{{ $svg = replace $svg `stroke-width="1.5"` (printf `stroke-width="%v"` .) }}{{ end -}}
+  {{- $open := printf `<svg aria-hidden="true" class="%s" ` ($.class | default "w-5 h-5") -}}
+  {{- with $.attrs }}{{ $open = printf "%s%s " $open . }}{{ end -}}
+  {{- replace $svg "<svg " $open 1 | safeHTML -}}
+{{- else -}}
+  {{- warnf "Icône Solar introuvable : assets/icons/solar/%s.svg" .name -}}
+{{- end -}}

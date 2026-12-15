@@ -6,7 +6,7 @@
     </div>
     <div class="container pt-8 pb-16 text-white">
         <div class="flex items-center gap-3 mb-4">
-            <i data-lucide="zap" class="w-10 h-10 flex-shrink-0"></i>
+            {{ partial "icon" (dict "name" "bolt" "class" "w-10 h-10 flex-shrink-0") }}
             <h1 class="text-4xl md:text-5xl font-extrabold leading-[1.1]">{{ .Title }}</h1>
         </div>
         <p class="max-w-2xl text-white/85 text-lg md:text-xl leading-relaxed">{{ .Params.description }}</p>

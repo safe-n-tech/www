@@ -40,7 +40,7 @@
   {{ with .Params.fiches }}
   <div class="mb-10">
     <h2 class="text-xl md:text-2xl font-bold text-secondary mb-4 flex items-center gap-2">
-      <i data-lucide="file-text" class="w-5 h-5"></i> Fiches pratiques à télécharger
+      {{ partial "icon" (dict "name" "document-text" "class" "w-5 h-5") }} Fiches pratiques à télécharger
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       {{ range . }}
@@ -49,7 +49,7 @@
         {{ with .description }}<p class="text-sm text-dark_gray leading-relaxed">{{ . }}</p>{{ end }}
         <a href="{{ .pdf }}" download
           class="mt-auto pt-2 inline-flex items-center gap-2 self-start bg-secondary text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-secondary/80 transition-colors">
-          <i data-lucide="download" class="w-4 h-4"></i> Télécharger la fiche{{ with .size }} ({{ . }} PDF){{ end }}
+          {{ partial "icon" (dict "name" "download-minimalistic" "class" "w-4 h-4") }} Télécharger la fiche{{ with .size }} ({{ . }} PDF){{ end }}
         </a>
       </div>
       {{ end }}
@@ -104,7 +104,7 @@
           <button class="gp-toggle w-full flex flex-row justify-between items-center drop-down__item h-fit py-2.5 border-t border-gray">
             <p class="text-secondary font-semibold text-base text-left w-2/3">Risques encourus</p>
             <div class="self-center transition-all -rotate-90">
-              <img src="/svgs/arrow_blue.svg" class="w-5 transition-all" alt="show more" />
+              {{ partial "icon" (dict "name" "alt-arrow-down" "class" "w-5 h-5 text-secondary transition-all" "stroke" "2.5") }}
             </div>
           </button>
           <div class="background-dropdown hidden mt-1 mb-3 px-5 py-4 rounded-xl text-base leading-relaxed">
@@ -119,7 +119,7 @@
           <button class="gp-toggle w-full flex flex-row justify-between items-center drop-down__item h-fit py-2.5 border-t border-gray">
             <p class="text-secondary font-semibold text-base text-left w-2/3">Ne pas faire</p>
             <div class="self-center transition-all -rotate-90">
-              <img src="/svgs/arrow_blue.svg" class="w-5 transition-all" alt="show more" />
+              {{ partial "icon" (dict "name" "alt-arrow-down" "class" "w-5 h-5 text-secondary transition-all" "stroke" "2.5") }}
             </div>
           </button>
           <div class="background-dropdown hidden mt-1 mb-3 px-5 py-4 rounded-xl text-base leading-relaxed">
@@ -139,7 +139,7 @@
           <button class="gp-toggle w-full flex flex-row justify-between items-center drop-down__item h-fit py-2.5 border-t border-gray">
             <p class="text-secondary font-semibold text-base text-left w-2/3">Outil disponible</p>
             <div class="self-center transition-all -rotate-90">
-              <img src="/svgs/arrow_blue.svg" class="w-5 transition-all" alt="show more" />
+              {{ partial "icon" (dict "name" "alt-arrow-down" "class" "w-5 h-5 text-secondary transition-all" "stroke" "2.5") }}
             </div>
           </button>
           <div class="background-dropdown hidden mt-1 mb-3 px-5 py-4 rounded-xl text-base leading-relaxed">
@@ -150,7 +150,7 @@
             <a href="{{ .Params.url }}" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-2 text-sm font-medium text-secondary underline underline-offset-2 hover:opacity-70 transition-opacity">
               Accéder à l'outil
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              {{ partial "icon" (dict "name" "square-top-down" "class" "w-4 h-4") }}
             </a>
           </div>
         </div>
@@ -212,7 +212,7 @@
     dropDownItems.forEach((item) => {
       item.addEventListener("click", () => {
         item.nextElementSibling.classList.toggle("hidden");
-        item.querySelector("img").classList.toggle("rotate-90");
+        item.querySelector("svg").classList.toggle("rotate-90");
       });
     });
   });

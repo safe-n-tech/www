@@ -28,7 +28,7 @@
                 <div class="flex flex-row justify-between">
                     <p class="text-sm md:text-xl text-black w-2/3">{{ .Title }}</p>
                     <div class="self-center">
-                        <img src="/svgs/arrow_blue.svg" class="w-5" />
+                        {{ partial "icon" (dict "name" "alt-arrow-down" "class" "w-5 h-5 text-secondary" "stroke" "2.5") }}
                     </div>
                 </div>
                 <div class="h-1 w-3/6 bg-gradient-to-r from-tertiary to-transparent mt-4"></div>

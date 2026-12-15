@@ -3,7 +3,7 @@
   Usage : {{ partial "reco-icon" (dict "name" "passphrase" "class" "w-12 h-12") }}
   Les contours utilisent currentColor ; les accents utilisent --icon-accent / --icon-danger
   (définies dans assets/css/styles.css pour les thèmes clair et sombre).
-  Si le nom n'est pas reconnu, on retombe sur une icône Lucide du même nom.
+  Si le nom n'est pas reconnu, on retombe sur l'icône Solar du même nom (voir icon.html).
 */ -}}
 {{- $name := .name -}}
 {{- $class := .class | default "w-12 h-12" -}}
@@ -106,5 +106,5 @@
   <path d="M32 20.2V32a5.5 5.5 0 0 1-11 0v-2.5l3 2" stroke="var(--icon-danger, #f43f5e)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
 {{- else if $name -}}
-<i data-lucide="{{ $name }}" class="{{ $class }}"></i>
+{{ partial "icon" (dict "name" $name "class" $class) }}
 {{- end -}}
