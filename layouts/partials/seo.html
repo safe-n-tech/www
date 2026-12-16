@@ -21,6 +21,17 @@
     )}}
 </script>
 
+<!-- Nom du site affiché par les moteurs de recherche (Google, Brave…) -->
+<script type="application/ld+json">
+    {{ (dict
+    "@context" "http://schema.org"
+    "@type" "WebSite"
+    "name" .Site.Params.seo.siteName
+    "url" (printf "%s/" .Site.Params.seo.url)
+    "inLanguage" "fr"
+    )}}
+</script>
+
 
 <!-- Application installable (PWA) : Android lit le manifest, iOS les balises apple-* -->
 <link rel="manifest" href="/manifest.json" />
@@ -49,6 +60,6 @@
 <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website" />
 
-<meta property="og:site_name" content="{{ .Site.Params.seo.author }}" />
+<meta property="og:site_name" content="{{ .Site.Params.seo.siteName }}" />
 <meta property="og:locale" content="fr" />
 <meta name="twitter:card" content="summary_large_image" />
