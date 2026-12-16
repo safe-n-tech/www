@@ -27,7 +27,6 @@
     <title>{{ $title }} - Safe N Tech</title>
     <meta name="twitter:title" content="{{ $title }}" />
     <meta property="og:title" content="{{ $title }}" />
-    <meta name="apple-mobile-web-app-title" content="{{ $title }}" />
     {{ end }}
 
     {{ block "seoDescription" . }}
@@ -70,6 +69,14 @@
     </script>
     {{- partial "footer" . -}}
     {{- partial "plausible" . -}}
+    <script>
+      // Service worker : rend le site installable sur Android/iOS et lisible hors ligne (voir static/sw.js)
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(function() {});
+        });
+      }
+    </script>
 </body>
 
 </html>

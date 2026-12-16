@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Hors ligne - Safe N Tech</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: Marianne, ui-sans-serif, system-ui, Arial, sans-serif;
+      background: #F4F6F9; color: #153E60; text-align: center; padding: 1.5rem; box-sizing: border-box;
+    }
+    main { max-width: 28rem; }
+    img { width: 72px; height: 72px; border-radius: 16px; }
+    h1 { font-size: 1.5rem; margin: 1.25rem 0 .5rem; }
+    p { font-size: 1.05rem; line-height: 1.5; color: #3D4756; margin: 0 0 1.5rem; }
+    button {
+      font: inherit; font-weight: 600; color: #fff; background: #0449B8; border: 0;
+      border-radius: 999px; padding: .75rem 1.5rem; cursor: pointer;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0f172a; color: #E8EEF6; }
+      p { color: #b6c2d3; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/icons/app/icon-192.png" alt="">
+    <h1>Vous êtes hors ligne</h1>
+    <p>Cette page n'a pas encore été consultée sur cet appareil. Les pages déjà visitées restent disponibles sans connexion.</p>
+    <button type="button" onclick="location.reload()">Réessayer</button>
+  </main>
+</body>
+</html>
