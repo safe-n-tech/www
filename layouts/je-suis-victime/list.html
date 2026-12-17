@@ -52,6 +52,21 @@
       </a>
       {{ end }}{{ end }}
     </div>
+
+    {{ with .Params.orientation }}
+    <aside class="mt-10 bg-secondary/5 dark:bg-white/5 border border-secondary/30 dark:border-slate-600 p-6 rounded-2xl flex items-start gap-4">
+      {{ partial "icon" (dict "name" "question-circle" "class" "w-7 h-7 flex-shrink-0 text-secondary") }}
+      <div class="flex flex-col gap-2">
+        <h2 class="text-secondary font-bold text-lg">{{ .title }}</h2>
+        {{ with .text }}<p class="text-sm md:text-base text-dark_gray leading-relaxed">{{ . }}</p>{{ end }}
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"
+          class="text-secondary text-sm font-semibold hover:underline inline-flex items-center gap-1 self-start">
+          {{ .label | default "En savoir plus" }}
+          {{ partial "icon" (dict "name" "square-top-down" "class" "w-4 h-4") }}
+        </a>
+      </div>
+    </aside>
+    {{ end }}
   </div>
 </section>
 

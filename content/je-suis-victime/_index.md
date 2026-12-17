@@ -23,4 +23,10 @@ links:
     name: "Pharos — je suis témoin"
     url: "https://www.internet-signalement.gouv.fr/"
     description: "Plateforme officielle pour signaler des contenus illicites sur internet : pédopornographie, apologie du terrorisme, haine en ligne, arnaques… Accessible à toute personne témoin."
+
+orientation:
+  title: "Je ne suis pas sûr(e) de savoir où m'adresser"
+  text: "Service-Public.fr vous aide à identifier le bon interlocuteur selon votre situation : arnaque, piratage de compte, usurpation d'identité, harcèlement en ligne…"
+  url: "https://www.service-public.gouv.fr/particuliers/vosdroits/N31138"
+  label: "Trouver le bon interlocuteur sur Service-Public.fr"
 ---
